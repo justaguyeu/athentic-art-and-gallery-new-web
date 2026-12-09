@@ -62,6 +62,9 @@
     });
   }
 
+  // Exposed so pages that render content after load (e.g. Keith's page) can re-translate it.
+  window.aagApplyLang = applyLang;
+
   document.querySelectorAll('.lang-btn').forEach(function (b) {
     b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
   });

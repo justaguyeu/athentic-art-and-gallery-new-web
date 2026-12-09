@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Keith Joachim — Admin</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/keith.css">
+  <script>try { if (localStorage.getItem('aag-theme') !== 'dark') { document.documentElement.classList.add('light-mode'); } } catch (e) { }</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+</head>
+
+<body class="ka-body">
+  <header class="ka-top">
+    <h1>Keith Joachim &middot; Admin</h1>
+    <div class="ka-top-actions">
+      <a class="ka-mini" href="keith-joachim.html" target="_blank" rel="noopener">View public page</a>
+      <button class="ka-mini" type="button" id="signOutBtn" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="ka-wrap">
+    <!-- Shown when js/supabase-config.js has not been filled in yet -->
+    <div class="ka-notice err" id="configNotice" hidden>
+      Supabase is not connected yet. Open <code>js/supabase-config.js</code> and paste your Project URL and anon
+      key, then reload this page. Setup steps are in the README.
+    </div>
+
+    <!-- ========= LOGIN ========= -->
+    <form class="ka-login" id="loginView" hidden>
+      <h2>Sign in</h2>
+      <p>Use the email and password you were given to manage projects and prices.</p>
+      <div class="ka-field">
+        <label for="loginEmail">Email</label>
+        <input class="ka-input" id="loginEmail" type="email" autocomplete="username" required>
+      </div>
+      <div class="ka-field">
+        <label for="loginPassword">Password</label>
+        <input class="ka-input" id="loginPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="ka-notice err" id="loginError" hidden></div>
+      <button class="btn accent-btn" type="submit" id="loginBtn">Sign in</button>
+    </form>
+
+    <!-- ========= DASHBOARD ========= -->
+    <div id="appView" hidden>
+      <div class="ka-tabs" role="tablist">
+        <button class="ka-tab" role="tab" aria-selected="true" data-tab="projects" type="button">Projects</button>
+        <button class="ka-tab" role="tab" aria-selected="false" data-tab="prices" type="button">Prices</button>
+        <button class="ka-tab" role="tab" aria-selected="false" data-tab="profile" type="button">Profile</button>
+      </div>
+
+      <!-- Projects -->
+      <section id="tab-projects" role="tabpanel">
+        <div class="ka-bar">
+          <h2>Projects</h2>
+          <button class="btn accent-btn small" type="button" id="addProjectBtn">+ Add project</button>
+        </div>
+
+        <form class="ka-form" id="projectForm" hidden>
+          <h3 id="projectFormTitle">New project</h3>
+          <div class="ka-field">
+            <label for="projName">Project name</label>
+            <input class="ka-input" id="projName" type="text" maxlength="120" required>
+          </div>
+          <div class="ka-field">
+            <label for="projDesc">Description</label>
+            <textarea class="ka-textarea" id="projDesc" maxlength="4000"></textarea>
+          </div>
+          <div class="ka-field">
+            <span class="ka-label">Images</span>
+            <label class="ka-drop" id="projDrop">
+              <strong>Click to choose images</strong>
+              <span>or drag them here &middot; JPG, PNG or WebP &middot; up to 20 images</span>
+              <input type="file" id="projFiles" accept="image/jpeg,image/png,image/webp" multiple>
+            </label>
+            <small>The first image is the cover shown on the page. Use the arrows to reorder.</small>
+            <div class="ka-thumbs" id="projThumbs"></div>
+          </div>
+          <div class="ka-form-actions">
+            <button class="btn accent-btn small" type="submit" id="projSaveBtn">Save project</button>
+            <button class="btn ghost-btn small" type="button" id="projCancelBtn">Cancel</button>
+            <span class="ka-progress" id="projProgress"></span>
+          </div>
+        </form>
+
+        <div class="ka-list" id="projectList"></div>
+      </section>
+
+      <!-- Prices -->
+      <section id="tab-prices" role="tabpanel" hidden>
+        <div class="ka-bar">
+          <h2>Brand identity prices</h2>
+          <button class="btn accent-btn small" type="button" id="addPriceBtn">+ Add package</button>
+        </div>
+
+        <form class="ka-form" id="priceForm" hidden>
+          <h3 id="priceFormTitle">New package</h3>
+          <div class="ka-field">
+            <label for="priceTitle">Package name</label>
+            <input class="ka-input" id="priceTitle" type="text" maxlength="80" placeholder="e.g. Logo Essentials" required>
+          </div>
+          <div class="ka-field">
+            <label for="priceValue">Price</label>
+            <input class="ka-input" id="priceValue" type="text" maxlength="60" placeholder="e.g. TSh 350,000 or From 500,000/-" required>
+            <small>Type it exactly as you want visitors to see it.</small>
+          </div>
+          <div class="ka-field">
+            <label for="priceDesc">Short description (optional)</label>
+            <textarea class="ka-textarea" id="priceDesc" maxlength="1000" style="min-height:90px"></textarea>
+          </div>
+          <div class="ka-field">
+            <label for="priceFeatures">What's included (one per line)</label>
+            <textarea class="ka-textarea" id="priceFeatures" maxlength="2000" placeholder="Primary logo&#10;Colour palette&#10;2 revisions"></textarea>
+          </div>
+          <div class="ka-form-actions">
+            <button class="btn accent-btn small" type="submit" id="priceSaveBtn">Save package</button>
+            <button class="btn ghost-btn small" type="button" id="priceCancelBtn">Cancel</button>
+          </div>
+        </form>
+
+        <div class="ka-list" id="priceList"></div>
+      </section>
+
+      <!-- Profile -->
+      <section id="tab-profile" role="tabpanel" hidden>
+        <div class="ka-bar">
+          <h2>About Keith</h2>
+        </div>
+        <form class="ka-form" id="profileForm">
+          <div class="ka-field">
+            <label for="profBio">Bio</label>
+            <textarea class="ka-textarea" id="profBio" maxlength="4000" style="min-height:200px"
+              placeholder="Tell visitors who you are, how you work and what you love designing. Leave empty to show the default text."></textarea>
+          </div>
+          <div class="ka-field">
+            <span class="ka-label">Portrait</span>
+            <img class="ka-portrait-prev" id="profPhotoPrev" alt="" hidden>
+            <label class="ka-drop" id="profDrop">
+              <strong>Click to choose a portrait</strong>
+              <span>JPG, PNG or WebP</span>
+              <input type="file" id="profFile" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <div><button class="ka-mini danger" type="button" id="profPhotoRemove" hidden>Remove portrait</button></div>
+          </div>
+          <div class="ka-form-actions">
+            <button class="btn accent-btn small" type="submit" id="profSaveBtn">Save profile</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="ka-toast" id="toast" role="status" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/keith-admin.js"></script>
+</body>
+
+</html>

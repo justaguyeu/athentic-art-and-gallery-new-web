@@ -138,6 +138,28 @@ to regenerate every page (and the translation file) consistently — or edit eac
 
 Newsletter signup currently just shows a "Joined ✓" confirmation client-side (`handleSignup` in `js/main.js`) — wire it up to your actual email provider / backend endpoint.
 
+## Keith Joachim page (projects, prices, admin)
+
+The home page has a "Learn more about Keith Joachim" section (right after "What Clients Say") that links to `keith-joachim.html`. That page shows Keith's bio, all of his brand identity projects (each opens to show every image) and his prices, plus links to his Instagram and Behance.
+
+Everything on it is entered by Keith at `keith-admin.html` (projects with name, description and images; price packages; bio and portrait). The site itself stays static HTML — the content is stored in a free [Supabase](https://supabase.com) project.
+
+### One-time setup
+
+1. Create a free project at supabase.com.
+2. Open **SQL Editor → New query**, paste the whole of `supabase/schema.sql` and run it. This creates the tables, the image bucket and the permissions (anyone can read, only a signed-in user can change anything).
+3. **Authentication → Providers → Email**: turn **off** "Allow new users to sign up". Then **Authentication → Users → Add user** and create Keith's email + password.
+4. **Project Settings → API**: copy the *Project URL* and the *anon public* key into `js/supabase-config.js`. (The anon key is safe to publish; the permissions above are what protect the data.)
+5. Deploy the site. Keith signs in at `/keith-admin.html`.
+
+### Using the admin
+
+- **Projects**: "Add project", enter the name and description, drop in all the images (the first is the cover; reorder with the arrows). Big photos are shrunk automatically before upload.
+- **Prices**: add packages with a name, a price (free text, e.g. `TSh 350,000`), a description and one included item per line.
+- **Profile**: Keith's bio and portrait. If left empty the page shows a short default bio.
+
+Until the keys are filled in, the public page simply shows "coming soon" messages. If Keith forgets his password, reset it from **Authentication → Users** in the Supabase dashboard.
+
 ## Notes
 
 - Fonts: Playfair Display (logotype), Space Grotesk (headings), Manrope (body), Caveat (script accents) — all via Google Fonts CDN.
