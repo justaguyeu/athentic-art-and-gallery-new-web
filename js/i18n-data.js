@@ -761,5 +761,94 @@ window.I18N = {
     en: "Visit Store",
     sw: "Tembelea Duka la Halisi",
   },
+  // ---- Keith Joachim: home teaser + page ----
+  keith_eyebrow: {
+    en: "Meet the Designer",
+    sw: "Kutana na Mbunifu",
+  },
+  keith_home_heading: {
+    en: "Learn more about Keith Joachim",
+    sw: "Jifunze zaidi kuhusu Keith Joachim",
+  },
+  keith_home_sub: {
+    en: "Keith is a brand identity designer. See his story, the identities he has built, and what it costs to work with him.",
+    sw: "Keith ni mbunifu wa utambulisho wa chapa. Ona hadithi yake, utambulisho alioubuni, na gharama za kufanya kazi naye.",
+  },
+  keith_home_btn: {
+    en: "View Keith's Page",
+    sw: "Tazama Ukurasa wa Keith",
+  },
+  keith_role: {
+    en: "Brand Identity Designer",
+    sw: "Mbunifu wa Utambulisho wa Chapa",
+  },
+  keith_bio_default: {
+    en: "Keith Joachim is a brand identity designer. He helps businesses show up with a clear, memorable look, from the logo and colours to a complete identity system.",
+    sw: "Keith Joachim ni mbunifu wa utambulisho wa chapa. Husaidia biashara kuonekana kwa mwonekano wazi na usioweza kusahaulika, kuanzia nembo na rangi hadi mfumo kamili wa utambulisho.",
+  },
+  keith_btn_start: {
+    en: "Start a project",
+    sw: "Anza mradi",
+  },
+  keith_projects_heading: {
+    en: "Projects",
+    sw: "Miradi",
+  },
+  keith_projects_sub: {
+    en: "Brand identities Keith has designed. Open a project to see every image.",
+    sw: "Utambulisho wa chapa ambao Keith ameubuni. Fungua mradi kuona picha zote.",
+  },
+  keith_projects_empty: {
+    en: "Projects are coming soon.",
+    sw: "Miradi inakuja hivi karibuni.",
+  },
+  keith_view_project: {
+    en: "View project",
+    sw: "Tazama mradi",
+  },
+  keith_pricing_eyebrow: {
+    en: "Pricing",
+    sw: "Bei",
+  },
+  keith_pricing_heading: {
+    en: "Brand identity prices",
+    sw: "Bei za utambulisho wa chapa",
+  },
+  keith_pricing_sub: {
+    en: "Clear packages so you know what to expect before we start.",
+    sw: "Vifurushi vilivyo wazi ili ujue unachotarajia kabla hatujaanza.",
+  },
+  keith_pricing_empty: {
+    en: "Prices will be listed here soon. Message us on WhatsApp for a quote.",
+    sw: "Bei zitaorodheshwa hapa hivi karibuni. Tutumie ujumbe WhatsApp kupata bei.",
+  },
+  keith_ask_package: {
+    en: "Ask about this package",
+    sw: "Uliza kuhusu kifurushi hiki",
+  },
+  keith_cta_heading: {
+    en: "Let's build your brand.",
+    sw: "Hebu tujenge chapa yako.",
+  },
+  keith_cta_sub: {
+    en: "Tell us about your business and we will come back with the right package.",
+    sw: "Tuambie kuhusu biashara yako nasi tutarudi na kifurushi sahihi.",
+  },
+  keith_cta_btn: {
+    en: "Chat on WhatsApp",
+    sw: "Ongea kwa WhatsApp",
+  },
+  keith_back_home: {
+    en: "Back to home",
+    sw: "Rudi mwanzo",
+  },
+  keith_loading: {
+    en: "Loading...",
+    sw: "Inapakia...",
+  },
+  keith_load_error: {
+    en: "Couldn't load this content right now. Please try again later.",
+    sw: "Imeshindwa kupakia maudhui haya sasa hivi. Tafadhali jaribu tena baadaye.",
+  },
 };
 
