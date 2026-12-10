@@ -42,6 +42,10 @@
 .team-more{ margin-top:10px; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-dim); transition:color .3s; }
 .team-card:hover .team-more{ color:var(--accent); }
 
+.team-page{ border-top:none; padding-top:clamp(120px,14vw,170px); }
+.team-page .team-head h1{ font-family:var(--f-display); font-size:clamp(2.6rem,6vw,4.4rem); font-weight:700; letter-spacing:-0.035em; line-height:1; }
+.team-more-row{ margin-top:40px; display:flex; justify-content:center; }
+
 /* ---------- Member page (reuses .kj-hero, .kj-portrait, .kj-actions from keith.css) ---------- */
 .tm-name{
   font-family:var(--f-display); font-weight:700; letter-spacing:-0.045em; line-height:.98;

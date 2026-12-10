@@ -177,7 +177,7 @@
     var bio = (m.bio || '').trim();
 
     var copy = el('div', { class: 'kj-hero-copy' }, [
-      el('a', { class: 'kj-back', href: 'index.html#team' }, [
+      el('a', { class: 'kj-back', href: 'team.html' }, [
         document.createTextNode('← '), el('span', { i18n: 'team_back', text: t('team_back', 'Back to our team') })
       ]),
       m.role ? el('div', { class: 'eyebrow' }, [el('span', { text: m.role })]) : null,
