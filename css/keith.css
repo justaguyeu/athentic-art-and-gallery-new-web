@@ -231,3 +231,7 @@
 .ka-wrap section{ padding:0; }
 .ka-field .ka-drop{ text-transform:none; letter-spacing:normal; font-size:.95rem; font-weight:400; }
 .ka-field .ka-drop strong{ font-weight:700; }
+
+.ka-hint{ color:var(--ink-dim); font-size:.9rem; line-height:1.55; margin:-8px 0 22px; max-width:640px; }
+.ka-grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
+@media (max-width:620px){ .ka-grid2{ grid-template-columns:1fr; } }

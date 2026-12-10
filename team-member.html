@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K4FHP67R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | Authentic Art &amp; Gallery</title>
+  <meta name="description" content="Meet the people behind Authentic Art &amp; Gallery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/keith.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>try { if (localStorage.getItem('aag-theme') !== 'dark') { document.documentElement.classList.add('light-mode'); } } catch (e) { }</script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <img src="images/logoa.png" alt="">
+    </a>
+    <nav class="nav-links">
+      <a href="services.html"><span data-i18n="nav_services">Services</span></a>
+      <a href="portfolio.html"><span data-i18n="nav_portfolio">Portfolio</span></a>
+      <a href="shop.html"><span data-i18n="nav_shop">Shop</span></a>
+      <a href="about.html"><span data-i18n="nav_about">About</span></a>
+      <a href="index.html#team"><span data-i18n="nav_team">Our Team</span></a>
+      <a href="history.html"><span data-i18n="nav_history">History</span></a>
+    </nav>
+    <div class="switches">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="sw">SW</button>
+      </div>
+      <div class="theme-switch">
+        <button class="theme-btn active" data-theme="dark">Dark</button>
+        <button class="theme-btn" data-theme="light">Light</button>
+      </div>
+    </div>
+    <div class="nav-social">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" />
+      </svg>
+      <a href="https://www.instagram.com/authenticartandgallery/" target="_blank" rel="noopener"><span
+          class="ig-text">@authenticartandgallery</span></a>
+    </div>
+    <button class="nav-burger" id="burgerBtn" aria-label="Open menu"><span></span></button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="close-row"><button id="closeDrawer">&times;</button></div>
+    <nav>
+      <a href="services.html"><span data-i18n="nav_services">Services</span></a>
+      <a href="portfolio.html"><span data-i18n="nav_portfolio">Portfolio</span></a>
+      <a href="shop.html"><span data-i18n="nav_shop">Shop</span></a>
+      <a href="about.html"><span data-i18n="nav_about">About</span></a>
+      <a href="index.html#team"><span data-i18n="nav_team">Our Team</span></a>
+      <a href="history.html"><span data-i18n="nav_history">History</span></a>
+    </nav>
+    <div class="switches">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="sw">SW</button>
+      </div>
+      <div class="theme-switch">
+        <button class="theme-btn active" data-theme="dark">Dark</button>
+        <button class="theme-btn" data-theme="light">Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="kj-hero" id="memberRoot">
+      <div class="wrap">
+        <p class="tm-state"><span data-i18n="keith_loading">Loading...</span></p>
+      </div>
+    </section>
+    <section class="tm-more">
+      <div class="wrap">
+        <a class="btn ghost-btn" href="index.html#team"><span data-i18n="team_see_all">Meet the whole team</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span>&copy; 2026, Authentic Art &amp; Gallery</span>
+        <div class="footer-links">
+          <span><span data-i18n="footer_address">Arusha, Tanzania</span></span>
+        </div>
+        <span><span data-i18n="footer_credits">Site Credits with <span class="script"> JUSTAGUY</span></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/team.js"></script>
+
+  <a href="https://wa.me/255756414824?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote" class="wa-float"
+    target="_blank" rel="noopener" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i> <span data-i18n="btn_get_quote">Get a Quote</span>
+  </a>
+</body>
+
+</html>

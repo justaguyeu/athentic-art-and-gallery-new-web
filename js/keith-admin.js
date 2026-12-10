@@ -1,4 +1,4 @@
-// Keith Joachim admin: sign in, then manage projects (with images), prices and the profile.
+// Keith Joachim admin: sign in, then manage projects (with images), prices and the team.
 // Talks to Supabase through the official SDK. Permissions are enforced server-side by
 // Row Level Security (supabase/schema.sql); this page is only the friendly front end.
 (function () {
@@ -163,12 +163,12 @@
       document.querySelectorAll('.ka-tab').forEach(function (t) {
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       });
-      ['projects', 'prices', 'profile'].forEach(function (p) { $('tab-' + p).hidden = (p !== name); });
+      ['projects', 'prices', 'team'].forEach(function (p) { $('tab-' + p).hidden = (p !== name); });
     });
   });
 
   // ---------- data loading ----------
-  var projects = [], prices = [], profile = { bio: '', photo_path: null };
+  var projects = [], prices = [], members = [];
 
   function loadProjects() {
     return sb.from('keith_projects').select('*')
@@ -180,12 +180,13 @@
       .order('sort_order', { ascending: true }).order('created_at', { ascending: true })
       .then(function (r) { if (r.error) throw r.error; prices = r.data || []; renderPriceList(); });
   }
-  function loadProfile() {
-    return sb.from('keith_profile').select('*').eq('id', 1).maybeSingle()
-      .then(function (r) { if (r.error) throw r.error; profile = r.data || { bio: '', photo_path: null }; renderProfile(); });
+  function loadMembers() {
+    return sb.from('team_members').select('*')
+      .order('sort_order', { ascending: true }).order('created_at', { ascending: true })
+      .then(function (r) { if (r.error) throw r.error; members = r.data || []; renderMemberList(); });
   }
   function loadAll() {
-    Promise.all([loadProjects(), loadPrices(), loadProfile()]).catch(function (e) {
+    Promise.all([loadProjects(), loadPrices(), loadMembers()]).catch(function (e) {
       toast('Could not load data: ' + errMsg(e) + ' (did you run supabase/schema.sql?)', true);
     });
   }
@@ -470,28 +471,89 @@
   }
 
   // =====================================================================
-  // PROFILE (bio + portrait)
+  // TEAM
   // =====================================================================
+  var FOUNDER_SLUG = 'keith-joachim'; // his row can't be deleted (the database enforces this too)
+  var memberForm = $('memberForm');
+  var editingMember = null;     // the row being edited, or null when adding
   var pendingPhoto = null;      // File chosen but not saved yet
   var pendingPreview = null;    // object URL for it
   var removePhoto = false;
+  var LINK_FIELDS = ['instagram', 'behance', 'linkedin', 'github'];
+
+  function slugify(name) {
+    var base = String(name).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'member';
+    var slug = base, n = 2;
+    var taken = members.map(function (m) { return m.slug; });
+    while (taken.indexOf(slug) !== -1) { slug = base + '-' + n++; }
+    return slug;
+  }
+
+  function renderMemberList() {
+    var box = $('memberList');
+    box.textContent = '';
+    if (!members.length) {
+      box.appendChild(el('div', { class: 'ka-empty', text: 'No team members yet. Run supabase/schema.sql to add the starting team.' }));
+      return;
+    }
+    members.forEach(function (m, i) {
+      var founder = m.slug === FOUNDER_SLUG;
+      box.appendChild(el('div', { class: 'ka-row' }, [
+        m.photo_path ? el('img', { class: 'ka-row-thumb', src: pubUrl(m.photo_path), alt: '', loading: 'lazy' }) : el('div', { class: 'ka-row-thumb' }),
+        el('div', { class: 'ka-row-main' }, [
+          el('b', { text: m.name }),
+          el('span', { text: m.role || 'No role set' })
+        ]),
+        el('div', { class: 'ka-row-actions' }, [
+          el('button', { class: 'ka-mini', type: 'button', text: '\u2191', title: 'Move up', 'aria-label': 'Move up', disabled: i === 0, onclick: function () { reorder('team_members', members, i, -1, loadMembers); } }),
+          el('button', { class: 'ka-mini', type: 'button', text: '\u2193', title: 'Move down', 'aria-label': 'Move down', disabled: i === members.length - 1, onclick: function () { reorder('team_members', members, i, 1, loadMembers); } }),
+          el('button', { class: 'ka-mini', type: 'button', text: 'Edit', onclick: function () { openMemberForm(m); } }),
+          el('button', { class: 'ka-mini danger', type: 'button', text: 'Delete', disabled: founder, title: founder ? 'The founder cannot be deleted' : '', onclick: function () { deleteMember(m); } })
+        ])
+      ]));
+    });
+  }
 
   function showPhotoPreview(src) {
-    var img = $('profPhotoPrev');
+    var img = $('memPhotoPrev');
     if (src) { img.src = src; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
-    $('profPhotoRemove').hidden = !src;
+    $('memPhotoRemove').hidden = !src;
   }
-
-  function renderProfile() {
-    $('profBio').value = profile.bio || '';
-    pendingPhoto = null; removePhoto = false;
+  function dropPendingPreview() {
     if (pendingPreview) { URL.revokeObjectURL(pendingPreview); pendingPreview = null; }
-    showPhotoPreview(profile.photo_path ? pubUrl(profile.photo_path) : null);
+    pendingPhoto = null; removePhoto = false;
   }
 
-  $('profFile').addEventListener('change', function () {
-    var files = validateFiles($('profFile').files);
-    $('profFile').value = '';
+  function openMemberForm(m) {
+    dropPendingPreview();
+    editingMember = m || null;
+    $('memberFormTitle').textContent = m ? 'Edit ' + m.name : 'New member';
+    $('memName').value = m ? m.name : '';
+    $('memRole').value = m ? (m.role || '') : '';
+    $('memBio').value = m ? (m.bio || '') : '';
+    LINK_FIELDS.forEach(function (k) { $('mem' + k.charAt(0).toUpperCase() + k.slice(1)).value = m ? (m[k] || '') : ''; });
+    $('memWhatsapp').value = m ? (m.whatsapp || '') : '';
+    $('memEmail').value = m ? (m.email || '') : '';
+    showPhotoPreview(m && m.photo_path ? pubUrl(m.photo_path) : null);
+    memberForm.hidden = false;
+    memberForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('memName').focus();
+  }
+  function closeMemberForm() {
+    dropPendingPreview();
+    editingMember = null;
+    memberForm.hidden = true;
+    memberForm.reset();
+    showPhotoPreview(null);
+  }
+
+  $('addMemberBtn').addEventListener('click', function () { openMemberForm(null); });
+  $('memCancelBtn').addEventListener('click', closeMemberForm);
+
+  $('memFile').addEventListener('change', function () {
+    var files = validateFiles($('memFile').files);
+    $('memFile').value = '';
     if (!files.length) return;
     if (pendingPreview) URL.revokeObjectURL(pendingPreview);
     pendingPhoto = files[0];
@@ -499,38 +561,93 @@
     removePhoto = false;
     showPhotoPreview(pendingPreview);
   });
-
-  $('profPhotoRemove').addEventListener('click', function () {
-    pendingPhoto = null;
+  $('memPhotoRemove').addEventListener('click', function () {
     if (pendingPreview) { URL.revokeObjectURL(pendingPreview); pendingPreview = null; }
+    pendingPhoto = null;
     removePhoto = true;
     showPhotoPreview(null);
   });
 
-  $('profileForm').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var btn = $('profSaveBtn');
-    btn.disabled = true; btn.textContent = 'Saving...';
-    var newPath = null;
-    try {
-      var photoPath = profile.photo_path || null;
-      if (pendingPhoto) { newPath = await uploadImage(pendingPhoto, 'profile'); photoPath = newPath; }
-      else if (removePhoto) photoPath = null;
+  function cleanLink(value, label) {
+    value = value.trim();
+    if (!value) return null;
+    if (!/^https?:\/\/[^\s]+$/i.test(value)) throw new Error(label + ' must be a full link starting with https://');
+    return value;
+  }
 
-      var res = await sb.from('keith_profile').upsert({
-        id: 1, bio: $('profBio').value.trim(), photo_path: photoPath, updated_at: new Date().toISOString()
-      }).select();
+  memberForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = $('memSaveBtn');
+    var name = $('memName').value.trim();
+    if (!name) { toast('Please enter a name.', true); return; }
+
+    var row, newPath = null;
+    try {
+      row = {
+        name: name,
+        role: $('memRole').value.trim(),
+        bio: $('memBio').value.trim(),
+        instagram: cleanLink($('memInstagram').value, 'Instagram'),
+        behance: cleanLink($('memBehance').value, 'Behance'),
+        linkedin: cleanLink($('memLinkedin').value, 'LinkedIn'),
+        github: cleanLink($('memGithub').value, 'GitHub'),
+        whatsapp: null,
+        email: null
+      };
+      var wa = $('memWhatsapp').value.replace(/[^\d]/g, '');
+      if (wa) {
+        if (wa.length < 7 || wa.length > 15) throw new Error('WhatsApp number should be 7 to 15 digits, with the country code.');
+        row.whatsapp = wa;
+      }
+      var mail = $('memEmail').value.trim();
+      if (mail) {
+        if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail)) throw new Error('That email address does not look right.');
+        row.email = mail;
+      }
+    } catch (v) { toast(v.message, true); return; }
+
+    btn.disabled = true; btn.textContent = 'Saving...';
+    try {
+      var oldPhoto = editingMember ? (editingMember.photo_path || null) : null;
+      row.photo_path = oldPhoto;
+      if (pendingPhoto) { newPath = await uploadImage(pendingPhoto, 'team'); row.photo_path = newPath; }
+      else if (removePhoto) row.photo_path = null;
+
+      var res;
+      if (editingMember) {
+        res = await sb.from('team_members').update(row).eq('id', editingMember.id).select();
+      } else {
+        row.slug = slugify(name);
+        row.sort_order = members.length ? Math.max.apply(null, members.map(function (m) { return m.sort_order; })) + 1 : 0;
+        res = await sb.from('team_members').insert(row).select();
+      }
       if (res.error) throw res.error;
       if (!res.data || !res.data.length) throw new Error('Nothing was saved. Please sign in again and retry.');
 
-      if (profile.photo_path && profile.photo_path !== photoPath) await removeFiles([profile.photo_path]);
-      toast('Profile saved.');
-      await loadProfile();
+      if (oldPhoto && oldPhoto !== row.photo_path) await removeFiles([oldPhoto]);
+      toast('Team member saved.');
+      closeMemberForm();
+      await loadMembers();
     } catch (err) {
       if (newPath) await removeFiles([newPath]);
-      toast('Could not save profile: ' + errMsg(err), true);
+      toast('Could not save member: ' + errMsg(err), true);
     } finally {
-      btn.disabled = false; btn.textContent = 'Save profile';
+      btn.disabled = false; btn.textContent = 'Save member';
     }
   });
+
+  async function deleteMember(m) {
+    if (m.slug === FOUNDER_SLUG) return;
+    if (!window.confirm('Remove ' + m.name + ' from the team? Their page will stop working.')) return;
+    try {
+      var res = await sb.from('team_members').delete().eq('id', m.id).select();
+      if (res.error) throw res.error;
+      if (!res.data || !res.data.length) throw new Error('Nothing was deleted. Please sign in again and retry.');
+      if (m.photo_path) await removeFiles([m.photo_path]);
+      toast('Member removed.');
+      await loadMembers();
+    } catch (err) {
+      toast('Could not delete: ' + errMsg(err), true);
+    }
+  }
 })();

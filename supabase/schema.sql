@@ -1,5 +1,5 @@
 -- =====================================================================
--- Keith Joachim page — Supabase setup
+-- Authentic Art & Gallery — Supabase setup (Keith's page, projects, prices and the team)
 -- Run this whole file once in: Supabase Dashboard → SQL Editor → New query
 -- =====================================================================
 
@@ -26,21 +26,52 @@ create table if not exists public.keith_prices (
   created_at  timestamptz not null default now()
 );
 
--- Single-row profile (bio + portrait). id is always 1.
-create table if not exists public.keith_profile (
-  id         integer primary key default 1 check (id = 1),
-  bio        text not null default '',
-  photo_path text,
-  updated_at timestamptz not null default now()
+-- The team shown on the home page ("Our Team") and on each member's page.
+-- Keith's own page (keith-joachim.html) reads his bio and portrait from his row here.
+create table if not exists public.team_members (
+  id          uuid primary key default gen_random_uuid(),
+  slug        text not null unique,            -- used in the page address, e.g. team-member.html?slug=magreth
+  name        text not null,
+  role        text not null default '',
+  bio         text not null default '',
+  photo_path  text,                            -- storage path inside the bucket
+  instagram   text,                            -- full links (https://...)
+  behance     text,
+  linkedin    text,
+  github      text,
+  whatsapp    text,                            -- phone number with country code, e.g. 255756414824
+  email       text,
+  sort_order  integer not null default 0,
+  created_at  timestamptz not null default now()
 );
-insert into public.keith_profile (id) values (1) on conflict (id) do nothing;
+
+-- The three people on the team today. Run again safely: existing rows are left alone.
+insert into public.team_members (slug, name, role, instagram, behance, sort_order) values
+  ('keith-joachim', 'Keith Joachim', 'CEO & Founder',
+     'https://www.instagram.com/keith_j.j/', 'https://www.behance.net/keithjoachim', 0)
+on conflict (slug) do nothing;
+insert into public.team_members (slug, name, role, sort_order) values
+  ('justaguy', 'JustAGuy', 'Developer & Partner', 1),
+  ('magreth',  'Magreth',  'Sales Manager',       2)
+on conflict (slug) do nothing;
+
+-- If an earlier version of this setup saved Keith's bio/portrait in keith_profile, carry them over.
+do $$
+begin
+  if to_regclass('public.keith_profile') is not null then
+    update public.team_members t
+       set bio = p.bio, photo_path = p.photo_path
+      from public.keith_profile p
+     where t.slug = 'keith-joachim' and p.id = 1 and t.bio = '' and t.photo_path is null;
+  end if;
+end $$;
 
 -- ---------- Row Level Security ----------
 -- Everyone can READ (the public page). Only a signed-in user can WRITE.
 
 alter table public.keith_projects enable row level security;
 alter table public.keith_prices   enable row level security;
-alter table public.keith_profile  enable row level security;
+alter table public.team_members   enable row level security;
 
 drop policy if exists "public read projects" on public.keith_projects;
 drop policy if exists "admin write projects" on public.keith_projects;
@@ -56,16 +87,23 @@ create policy "public read prices" on public.keith_prices
 create policy "admin write prices" on public.keith_prices
   for all to authenticated using (true) with check (true);
 
-drop policy if exists "public read profile" on public.keith_profile;
-drop policy if exists "admin write profile" on public.keith_profile;
-create policy "public read profile" on public.keith_profile
+drop policy if exists "public read team" on public.team_members;
+drop policy if exists "admin insert team" on public.team_members;
+drop policy if exists "admin update team" on public.team_members;
+drop policy if exists "admin delete team" on public.team_members;
+create policy "public read team" on public.team_members
   for select using (true);
-create policy "admin write profile" on public.keith_profile
-  for all to authenticated using (true) with check (true);
+create policy "admin insert team" on public.team_members
+  for insert to authenticated with check (true);
+create policy "admin update team" on public.team_members
+  for update to authenticated using (true) with check (true);
+-- Keith's own row can never be deleted (his page depends on it); everyone else can be removed.
+create policy "admin delete team" on public.team_members
+  for delete to authenticated using (slug <> 'keith-joachim');
 
 -- Explicit grants (newer Supabase projects don't always expose new tables automatically)
-grant select on public.keith_projects, public.keith_prices, public.keith_profile to anon, authenticated;
-grant insert, update, delete on public.keith_projects, public.keith_prices, public.keith_profile to authenticated;
+grant select on public.keith_projects, public.keith_prices, public.team_members to anon, authenticated;
+grant insert, update, delete on public.keith_projects, public.keith_prices, public.team_members to authenticated;
 
 -- ---------- Image storage ----------
 -- Public bucket: anyone can VIEW images through their URL; only a signed-in user can upload/change/delete.

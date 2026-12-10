@@ -49,7 +49,7 @@
       <div class="ka-tabs" role="tablist">
         <button class="ka-tab" role="tab" aria-selected="true" data-tab="projects" type="button">Projects</button>
         <button class="ka-tab" role="tab" aria-selected="false" data-tab="prices" type="button">Prices</button>
-        <button class="ka-tab" role="tab" aria-selected="false" data-tab="profile" type="button">Profile</button>
+        <button class="ka-tab" role="tab" aria-selected="false" data-tab="team" type="button">Team</button>
       </div>
 
       <!-- Projects -->
@@ -124,31 +124,73 @@
         <div class="ka-list" id="priceList"></div>
       </section>
 
-      <!-- Profile -->
-      <section id="tab-profile" role="tabpanel" hidden>
+      <!-- Team -->
+      <section id="tab-team" role="tabpanel" hidden>
         <div class="ka-bar">
-          <h2>About Keith</h2>
+          <h2>Our team</h2>
+          <button class="btn accent-btn small" type="button" id="addMemberBtn">+ Add member</button>
         </div>
-        <form class="ka-form" id="profileForm">
+        <p class="ka-hint">Everyone listed here appears in the "Our Team" section on the home page and gets their own profile page. Keith's row can be edited but not deleted.</p>
+
+        <form class="ka-form" id="memberForm" hidden>
+          <h3 id="memberFormTitle">New member</h3>
           <div class="ka-field">
-            <label for="profBio">Bio</label>
-            <textarea class="ka-textarea" id="profBio" maxlength="4000" style="min-height:200px"
-              placeholder="Tell visitors who you are, how you work and what you love designing. Leave empty to show the default text."></textarea>
+            <label for="memName">Name</label>
+            <input class="ka-input" id="memName" type="text" maxlength="80" required>
           </div>
           <div class="ka-field">
-            <span class="ka-label">Portrait</span>
-            <img class="ka-portrait-prev" id="profPhotoPrev" alt="" hidden>
-            <label class="ka-drop" id="profDrop">
-              <strong>Click to choose a portrait</strong>
+            <label for="memRole">Role</label>
+            <input class="ka-input" id="memRole" type="text" maxlength="80" placeholder="e.g. Sales Manager">
+          </div>
+          <div class="ka-field">
+            <label for="memBio">About (optional)</label>
+            <textarea class="ka-textarea" id="memBio" maxlength="4000" style="min-height:150px"
+              placeholder="A few lines about this person. Shown on their profile page."></textarea>
+          </div>
+          <div class="ka-field">
+            <span class="ka-label">Photo</span>
+            <img class="ka-portrait-prev" id="memPhotoPrev" alt="" hidden>
+            <label class="ka-drop">
+              <strong>Click to choose a photo</strong>
               <span>JPG, PNG or WebP</span>
-              <input type="file" id="profFile" accept="image/jpeg,image/png,image/webp">
+              <input type="file" id="memFile" accept="image/jpeg,image/png,image/webp">
             </label>
-            <div><button class="ka-mini danger" type="button" id="profPhotoRemove" hidden>Remove portrait</button></div>
+            <div><button class="ka-mini danger" type="button" id="memPhotoRemove" hidden>Remove photo</button></div>
+          </div>
+          <div class="ka-grid2">
+            <div class="ka-field">
+              <label for="memInstagram">Instagram link</label>
+              <input class="ka-input" id="memInstagram" type="url" maxlength="300" placeholder="https://www.instagram.com/...">
+            </div>
+            <div class="ka-field">
+              <label for="memBehance">Behance link</label>
+              <input class="ka-input" id="memBehance" type="url" maxlength="300" placeholder="https://www.behance.net/...">
+            </div>
+            <div class="ka-field">
+              <label for="memLinkedin">LinkedIn link</label>
+              <input class="ka-input" id="memLinkedin" type="url" maxlength="300" placeholder="https://www.linkedin.com/in/...">
+            </div>
+            <div class="ka-field">
+              <label for="memGithub">GitHub link</label>
+              <input class="ka-input" id="memGithub" type="url" maxlength="300" placeholder="https://github.com/...">
+            </div>
+            <div class="ka-field">
+              <label for="memWhatsapp">WhatsApp number</label>
+              <input class="ka-input" id="memWhatsapp" type="text" maxlength="30" placeholder="255756414824">
+              <small>With country code, digits only.</small>
+            </div>
+            <div class="ka-field">
+              <label for="memEmail">Email</label>
+              <input class="ka-input" id="memEmail" type="email" maxlength="120" placeholder="name@example.com">
+            </div>
           </div>
           <div class="ka-form-actions">
-            <button class="btn accent-btn small" type="submit" id="profSaveBtn">Save profile</button>
+            <button class="btn accent-btn small" type="submit" id="memSaveBtn">Save member</button>
+            <button class="btn ghost-btn small" type="button" id="memCancelBtn">Cancel</button>
           </div>
         </form>
+
+        <div class="ka-list" id="memberList"></div>
       </section>
     </div>
   </main>

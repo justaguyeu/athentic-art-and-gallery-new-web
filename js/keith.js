@@ -62,6 +62,8 @@
   function renderProfile(rows) {
     var p = rows && rows[0];
     if (!p) return;
+    var roleEl = document.getElementById('kjRole');
+    if (roleEl && p.role && p.role.trim()) roleEl.textContent = p.role.trim() + ' \u00b7 ';
     if (p.bio && p.bio.trim()) {
       bioEl.removeAttribute('data-i18n'); // stop the language switch from overwriting Keith's own words
       bioEl.textContent = p.bio.trim();
@@ -181,7 +183,7 @@
   }
 
   Promise.all([
-    rest('keith_profile', 'select=bio,photo_path&id=eq.1').then(renderProfile).catch(function (e) { console.warn(e); }),
+    rest('team_members', 'select=role,bio,photo_path&slug=eq.keith-joachim').then(renderProfile).catch(function (e) { console.warn(e); }),
     rest('keith_projects', 'select=id,name,description,images&order=sort_order.asc,created_at.desc')
       .then(renderProjects)
       .catch(function (e) { console.warn(e); message(projectGrid, 'keith_load_error', 'Could not load projects right now.'); }),
