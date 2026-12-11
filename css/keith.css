@@ -28,7 +28,7 @@
   background:radial-gradient(60% 60% at 80% 12%, rgba(var(--accent-rgb),.2), transparent 70%);
   pointer-events:none;
 }
-.kj-portrait img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.kj-portrait img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
 .kj-portrait-mono{
   position:relative; font-family:var(--f-display); font-weight:800; letter-spacing:-0.06em;
   font-size:clamp(6rem,16vw,11rem); color:transparent; -webkit-text-stroke:1px var(--line-strong); user-select:none;
@@ -231,3 +231,7 @@
 .ka-wrap section{ padding:0; }
 .ka-field .ka-drop{ text-transform:none; letter-spacing:normal; font-size:.95rem; font-weight:400; }
 .ka-field .ka-drop strong{ font-weight:700; }
+
+.ka-hint{ color:var(--ink-dim); font-size:.9rem; line-height:1.55; margin:-8px 0 22px; max-width:640px; }
+.ka-grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
+@media (max-width:620px){ .ka-grid2{ grid-template-columns:1fr; } }

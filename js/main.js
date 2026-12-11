@@ -48,7 +48,7 @@ function handleSignup(ev) {
   const path = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a, .mobile-drawer nav a').forEach(a => {
     const href = a.getAttribute('href');
-    if (href && href.indexOf(path) !== -1 && path !== '') {
+    if (href && href.indexOf('#') === -1 && href.indexOf(path) !== -1 && path !== '') {
       a.classList.add('active');
     }
   });

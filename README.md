@@ -138,33 +138,34 @@ to regenerate every page (and the translation file) consistently — or edit eac
 
 Newsletter signup currently just shows a "Joined ✓" confirmation client-side (`handleSignup` in `js/main.js`) — wire it up to your actual email provider / backend endpoint.
 
-## Keith Joachim page (projects, prices, admin)
+## Our Team, Keith's page and the admin
 
-The home page has a "Learn more about Keith Joachim" section (right after "What Clients Say") that links to `keith-joachim.html`. That page shows Keith's bio, all of his brand identity projects (each opens to show every image) and his prices, plus links to his Instagram and Behance.
+- **Home page:** an "Our Team" section (after "What Clients Say") and an "Our Team" link in the navbar and mobile menu.
+- **Team:** Keith Joachim (CEO & Founder), JustAGuy (Developer & Partner) and Magreth (Sales Manager). Each card opens that person's page (`team-member.html?slug=...`). Keith's card opens his own page, `keith-joachim.html`, which also shows his brand identity projects and prices, plus his Instagram and Behance.
+- **Admin:** `keith-admin.html`. Keith is the only person who can sign in. He manages everything there:
+  - **Projects:** name, description and as many images as he wants (first image is the cover; reorder with the arrows). Big photos are shrunk automatically before upload.
+  - **Prices:** packages with a name, a price (free text, e.g. `TSh 350,000`), a description and one included item per line.
+  - **Team:** add, edit, reorder or remove members: name, role, about text, photo and optional Instagram / Behance / LinkedIn / GitHub links, WhatsApp number and email. Keith's own row can be edited but never deleted.
 
-Everything on it is entered by Keith at `keith-admin.html` (projects with name, description and images; price packages; bio and portrait). The site itself stays static HTML — the content is stored in a free [Supabase](https://supabase.com) project.
+The site itself stays static HTML. The content is stored in a free [Supabase](https://supabase.com) project.
 
 ### One-time setup
 
 1. Create a free project at supabase.com.
-2. Open **SQL Editor → New query**, paste the whole of `supabase/schema.sql` and run it. This creates the tables, the image bucket and the permissions (anyone can read, only a signed-in user can change anything).
-3. **Authentication → Providers → Email**: turn **off** "Allow new users to sign up". Then **Authentication → Users → Add user** and create Keith's email + password.
+2. Open **SQL Editor → New query**, paste the whole of `supabase/schema.sql` and run it. This creates the tables, adds the three team members, creates the image bucket and sets the permissions (anyone can read, only a signed-in user can change anything). It is safe to run again, and it carries over any bio/photo Keith saved in the earlier version.
+3. **Authentication → Providers → Email**: turn **off** "Allow new users to sign up". Then **Authentication → Users → Add user** and create Keith's email + password. Because nobody else has a login, only Keith can edit.
 4. **Project Settings → API**: copy the *Project URL* and the *anon public* key into `js/supabase-config.js`. (The anon key is safe to publish; the permissions above are what protect the data.)
 5. Deploy the site. Keith signs in at `/keith-admin.html`.
 
-### Using the admin
-
-- **Projects**: "Add project", enter the name and description, drop in all the images (the first is the cover; reorder with the arrows). Big photos are shrunk automatically before upload.
-- **Prices**: add packages with a name, a price (free text, e.g. `TSh 350,000`), a description and one included item per line.
-- **Profile**: Keith's bio and portrait. If left empty the page shows a short default bio.
-
-Until the keys are filled in, the public page simply shows "coming soon" messages. If Keith forgets his password, reset it from **Authentication → Users** in the Supabase dashboard.
+Until the keys are filled in, the Team section shows the three built-in members and Keith's page shows "coming soon" for projects and prices. If Keith forgets his password, reset it from **Authentication → Users** in the Supabase dashboard.
 
 ## Notes
 
 - Fonts: Playfair Display (logotype), Space Grotesk (headings), Manrope (body), Caveat (script accents) — all via Google Fonts CDN.
 - All animations respect `prefers-reduced-motion`.
 - Fully responsive down to small mobile widths, with a slide-in mobile nav drawer under 820px (language/theme switches move into that drawer on mobile).
-#   a t h e n t i c - a r t - a n d - g a l l e r y - n e w - w e b  
- #   a t h e n t i c - a r t - a n d - g a l l e r y - n e w - w e b  
+#   a t h e n t i c - a r t - a n d - g a l l e r y - n e w - w e b 
+ 
+ #   a t h e n t i c - a r t - a n d - g a l l e r y - n e w - w e b 
+ 
  

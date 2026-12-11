@@ -850,5 +850,53 @@ window.I18N = {
     en: "Couldn't load this content right now. Please try again later.",
     sw: "Imeshindwa kupakia maudhui haya sasa hivi. Tafadhali jaribu tena baadaye.",
   },
+  // ---- Our Team ----
+  nav_team: {
+    en: "Our Team",
+    sw: "Timu Yetu",
+  },
+  team_eyebrow: {
+    en: "The People",
+    sw: "Watu Wetu",
+  },
+  team_heading: {
+    en: "Our Team",
+    sw: "Timu Yetu",
+  },
+  team_sub: {
+    en: "The people behind Authentic Art & Gallery. Open a profile to learn more.",
+    sw: "Watu walio nyuma ya Authentic Art & Gallery. Fungua wasifu kujua zaidi.",
+  },
+  team_view: {
+    en: "View profile",
+    sw: "Tazama wasifu",
+  },
+  team_empty: {
+    en: "Our team will be listed here soon.",
+    sw: "Timu yetu itaorodheshwa hapa hivi karibuni.",
+  },
+  team_back: {
+    en: "Back to our team",
+    sw: "Rudi kwa timu yetu",
+  },
+  team_connect: {
+    en: "Connect",
+    sw: "Wasiliana",
+  },
+  team_not_found: {
+    en: "We couldn't find this team member.",
+    sw: "Hatukumpata mwanachama huyu wa timu.",
+  },
+  team_see_all: {
+    en: "Meet the whole team",
+    sw: "Kutana na timu nzima",
+  },
+  team_intro_1: {
+    en: "Authentic Art & Gallery is built by a small, hands-on team in Arusha, Tanzania. From brand identity and design to printing, signage and web, every project is shaped by people who care about the details.",
+    sw: "Authentic Art & Gallery inaendeshwa na timu ndogo ya vitendo jijini Arusha, Tanzania. Kuanzia utambulisho wa chapa na ubunifu hadi uchapishaji, ubao wa matangazo na wavuti, kila mradi unaundwa na watu wanaojali kila undani.",
+  },
+  team_intro_2: {
+    en: "Meet the people you will be working with below, open a profile to learn more about each of them, and get in touch when you are ready to start.",
+    sw: "Kutana hapa chini na watu mtakaofanya nao kazi, fungua wasifu kujua zaidi kuhusu kila mmoja, kisha wasiliana nasi ukiwa tayari kuanza.",
+  },
 };
-
