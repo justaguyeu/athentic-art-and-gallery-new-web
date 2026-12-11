@@ -891,4 +891,12 @@ window.I18N = {
     en: "Meet the whole team",
     sw: "Kutana na timu nzima",
   },
+  team_intro_1: {
+    en: "Authentic Art & Gallery is built by a small, hands-on team in Arusha, Tanzania. From brand identity and design to printing, signage and web, every project is shaped by people who care about the details.",
+    sw: "Authentic Art & Gallery inaendeshwa na timu ndogo ya vitendo jijini Arusha, Tanzania. Kuanzia utambulisho wa chapa na ubunifu hadi uchapishaji, ubao wa matangazo na wavuti, kila mradi unaundwa na watu wanaojali kila undani.",
+  },
+  team_intro_2: {
+    en: "Meet the people you will be working with below, open a profile to learn more about each of them, and get in touch when you are ready to start.",
+    sw: "Kutana hapa chini na watu mtakaofanya nao kazi, fungua wasifu kujua zaidi kuhusu kila mmoja, kisha wasiliana nasi ukiwa tayari kuanza.",
+  },
 };
