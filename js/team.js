@@ -11,8 +11,6 @@
 
   // Members that have their own hand-built page instead of the generic team-member.html.
   var CUSTOM_PAGES = { 'keith-joachim': 'keith-joachim.html' };
-  // Photos shipped with the site, used until a photo is uploaded in the admin.
-  var LOCAL_PHOTOS = { 'keith-joachim': 'images/keith-joachim.jpg' };
 
   var FALLBACK = [
     { slug: 'keith-joachim', name: 'Keith Joachim', role: 'CEO & Founder', bio: '',
@@ -58,8 +56,7 @@
       String(path).split('/').map(encodeURIComponent).join('/');
   }
   function photoOf(m) {
-    if (m.photo_path && configured) return storageUrl(m.photo_path);
-    return LOCAL_PHOTOS[m.slug] || null;
+    return m.photo_path && configured ? storageUrl(m.photo_path) : null;
   }
   function hrefOf(m) {
     return CUSTOM_PAGES[m.slug] || 'team-member.html?slug=' + encodeURIComponent(m.slug);
