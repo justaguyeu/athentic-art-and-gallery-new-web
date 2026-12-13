@@ -92,7 +92,7 @@
     }
     c.appendChild(stars);
     var q = el('p', 'testi-quote');
-    q.appendChild(el('span', '', '“' + r.message + '”'));
+    q.appendChild(el('span', '', r.message));
     c.appendChild(q);
     var person = el('div', 'testi-person');
     var src = photoSrc(r);
