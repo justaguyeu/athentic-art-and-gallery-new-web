@@ -63,7 +63,7 @@
     if (!cards.length) return;
     var a = [], b = [];
     cards.forEach(function (c, i) { (i % 2 ? b : a).push(c); });
-    if (!b.length) b = a.map(function (c) { return c.cloneNode(true); });
+    if (!b.length) b = a.map(function (c) { var n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true'); return n; });
     grid.className = 'testi-marquee';
     grid.textContent = '';
     grid.appendChild(buildRow(a, false));
@@ -109,13 +109,17 @@
     c.appendChild(person);
     return c;
   }
+  var lastSig = '';
   function load() {
-    if (!configured) return;
-    fetch(URL_ + '/rest/v1/testimonials?select=id,name,company,rating,message,photo_path,photo_url' +
-      '&status=eq.approved&order=created_at.desc&limit=60', { headers: headers({}) })
+    if (!configured) return Promise.resolve();
+    return fetch(URL_ + '/rest/v1/testimonials?select=id,name,company,rating,message,photo_path,photo_url' +
+      '&status=eq.approved&order=created_at.desc&limit=60', { headers: headers({}), cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         if (!Array.isArray(rows)) return;
+        var sig = JSON.stringify(rows);
+        if (sig === lastSig) return; // nothing new: leave the carousel running undisturbed
+        lastSig = sig;
         if (!rows.length) {
           grid.className = 'testi-grid';
           grid.textContent = '';
@@ -123,8 +127,9 @@
           sp.setAttribute('data-i18n', 'rv_empty'); e.appendChild(sp); grid.appendChild(e);
         } else mount(rows.map(card));
       })
-      .catch(function () { /* keep the static cards */ });
+      .catch(function () { /* keep what is on screen */ });
   }
+  if (typeof window.aagLive === 'function') window.aagLive(load);
 
   /* ---------- form ---------- */
   if (!configured || !dlg || !openBtn || typeof dlg.showModal !== 'function') { load(); return; }
@@ -266,7 +271,7 @@
         method: 'POST', headers: headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
         body: JSON.stringify(body)
       }).then(function (r) { if (!r.ok) throw new Error('insert'); });
-    }).then(function () { rateMark(); done(); })
+    }).then(function () { rateMark(); done(); load(); })
       .catch(function (x) {
         if (x && x.photo) fail('rv_err_photo_upload', "We couldn't upload your photo. Try again, or remove it and send without a photo.");
         else fail('rv_err_generic', "Sorry, we couldn't send your review. Please try again.");

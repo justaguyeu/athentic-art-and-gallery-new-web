@@ -182,13 +182,25 @@
     return;
   }
 
-  Promise.all([
-    rest('team_members', 'select=role,bio,photo_path&slug=eq.keith-joachim').then(renderProfile).catch(function (e) { console.warn(e); }),
-    rest('keith_projects', 'select=id,name,description,images&order=sort_order.asc,created_at.desc')
-      .then(renderProjects)
-      .catch(function (e) { console.warn(e); message(projectGrid, 'keith_load_error', 'Could not load projects right now.'); }),
-    rest('keith_prices', 'select=id,title,price,description,features&order=sort_order.asc,created_at.asc')
-      .then(renderPrices)
-      .catch(function (e) { console.warn(e); message(priceGrid, 'keith_load_error', 'Could not load prices right now.'); })
-  ]).then(retranslate);
+  var sigs = {};
+  function changed(key, rows) {
+    var sig = JSON.stringify(rows);
+    if (sigs[key] === sig) return false;
+    sigs[key] = sig; return true;
+  }
+  function loadAll(first) {
+    var warn = function (e) { if (window.console) console.warn(e); };
+    return Promise.all([
+      rest('team_members', 'select=role,bio,photo_path&slug=eq.keith-joachim')
+        .then(function (r) { if (changed('p', r)) renderProfile(r); }).catch(warn),
+      rest('keith_projects', 'select=id,name,description,images&order=sort_order.asc,created_at.desc')
+        .then(function (r) { if (changed('j', r)) renderProjects(r); })
+        .catch(function (e) { warn(e); if (first) message(projectGrid, 'keith_load_error', 'Could not load projects right now.'); }),
+      rest('keith_prices', 'select=id,title,price,description,features&order=sort_order.asc,created_at.asc')
+        .then(function (r) { if (changed('c', r)) renderPrices(r); })
+        .catch(function (e) { warn(e); if (first) message(priceGrid, 'keith_load_error', 'Could not load prices right now.'); })
+    ]).then(retranslate);
+  }
+  loadAll(true);
+  if (typeof window.aagLive === 'function') window.aagLive(function () { loadAll(false); });
 })();

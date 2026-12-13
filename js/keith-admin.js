@@ -753,6 +753,11 @@
     } catch (e) { toast('Could not delete: ' + errMsg(e), true); }
   }
 
+  // new visitor reviews show up here on their own (no refresh needed)
+  setInterval(function () {
+    if (!document.hidden && !$('appView').hidden) loadReviews().catch(function () { });
+  }, 8000);
+
   $('addReviewBtn').addEventListener('click', function () { openReviewForm(null); });
   $('rvfCancel').addEventListener('click', closeReviewForm);
   $('rvfStars').addEventListener('click', function (e) {
