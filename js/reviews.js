@@ -33,6 +33,45 @@
     return h;
   }
 
+  /* ---------- two-row carousel ---------- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function buildRow(cards, reverse) {
+    var row = el('div', 'testi-row' + (reverse ? ' rev' : ''));
+    var track = el('div', 'testi-track');
+    row.appendChild(track);
+    cards.forEach(function (c) { track.appendChild(c); });
+    // after layout: repeat the set until it is wider than the screen, doubled for a seamless loop
+    if (!reduce) requestAnimationFrame(function () {
+      var base = track.scrollWidth;
+      if (!base) return;
+      var need = (grid.clientWidth || window.innerWidth) + 40;
+      var copies = Math.max(1, Math.ceil(need / base));
+      var frag = document.createDocumentFragment();
+      for (var k = 1; k < copies * 2; k++) cards.forEach(function (c) {
+        var n = c.cloneNode(true);
+        n.setAttribute('aria-hidden', 'true');
+        n.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
+        frag.appendChild(n);
+      });
+      track.appendChild(frag);
+      row.style.setProperty('--rv-dur', Math.max(40, cards.length * copies * 8) + 's');
+      retranslate();
+    });
+    return row;
+  }
+  function mount(cards) {
+    if (!cards.length) return;
+    var a = [], b = [];
+    cards.forEach(function (c, i) { (i % 2 ? b : a).push(c); });
+    if (!b.length) b = a.map(function (c) { return c.cloneNode(true); });
+    grid.className = 'testi-marquee';
+    grid.textContent = '';
+    grid.appendChild(buildRow(a, false));
+    grid.appendChild(buildRow(b, true));
+  }
+  // the original static cards become the two-row carousel straight away
+  mount([].slice.call(grid.querySelectorAll('.testi-card')));
+
   /* ---------- display ---------- */
   function photoSrc(r) {
     if (r.photo_path && /^photos\/[A-Za-z0-9._-]{1,120}$/.test(r.photo_path))
@@ -73,17 +112,16 @@
   function load() {
     if (!configured) return;
     fetch(URL_ + '/rest/v1/testimonials?select=id,name,company,rating,message,photo_path,photo_url' +
-      '&status=eq.approved&order=created_at.desc&limit=12', { headers: headers({}) })
+      '&status=eq.approved&order=created_at.desc&limit=60', { headers: headers({}) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         if (!Array.isArray(rows)) return;
-        grid.textContent = '';
         if (!rows.length) {
-          var e = el('p', 'rv-empty'); e.appendChild(el('span', '', t('rv_empty', 'No reviews yet. Be the first to write one!')));
-          e.firstChild.setAttribute('data-i18n', 'rv_empty');
-          grid.appendChild(e);
-        } else rows.forEach(function (r) { grid.appendChild(card(r)); });
-        grid.classList.add('in'); // children of .reveal-stagger stay visible
+          grid.className = 'testi-grid';
+          grid.textContent = '';
+          var e = el('p', 'rv-empty'); var sp = el('span', '', t('rv_empty', 'No reviews yet. Be the first to write one!'));
+          sp.setAttribute('data-i18n', 'rv_empty'); e.appendChild(sp); grid.appendChild(e);
+        } else mount(rows.map(card));
       })
       .catch(function () { /* keep the static cards */ });
   }
