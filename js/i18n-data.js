@@ -899,4 +899,113 @@ window.I18N = {
     en: "Meet the people you will be working with below, open a profile to learn more about each of them, and get in touch when you are ready to start.",
     sw: "Kutana hapa chini na watu mtakaofanya nao kazi, fungua wasifu kujua zaidi kuhusu kila mmoja, kisha wasiliana nasi ukiwa tayari kuanza.",
   },
+  // ---- Client reviews form ----
+  rv_write: {
+    en: "Write a review",
+    sw: "Andika maoni",
+  },
+  rv_form_title: {
+    en: "Share your experience",
+    sw: "Shiriki uzoefu wako",
+  },
+  rv_form_sub: {
+    en: "Tell us how it went. Your review will appear on the site once it has been approved.",
+    sw: "Tuambie ilivyokuwa. Maoni yako yataonekana kwenye tovuti baada ya kuidhinishwa.",
+  },
+  rv_name: {
+    en: "Your name",
+    sw: "Jina lako",
+  },
+  rv_company: {
+    en: "Company or role",
+    sw: "Kampuni au cheo",
+  },
+  rv_optional: {
+    en: "(optional)",
+    sw: "(si lazima)",
+  },
+  rv_rating: {
+    en: "Your rating",
+    sw: "Ukadiriaji wako",
+  },
+  rv_message: {
+    en: "Your review",
+    sw: "Maoni yako",
+  },
+  rv_message_ph: {
+    en: "What did we make for you, and how was it?",
+    sw: "Tulikutengenezea nini, na ilikuwaje?",
+  },
+  rv_photo: {
+    en: "Your photo (optional)",
+    sw: "Picha yako (si lazima)",
+  },
+  rv_photo_btn: {
+    en: "Choose photo",
+    sw: "Chagua picha",
+  },
+  rv_photo_remove: {
+    en: "Remove",
+    sw: "Ondoa",
+  },
+  rv_submit: {
+    en: "Send review",
+    sw: "Tuma maoni",
+  },
+  rv_sending: {
+    en: "Sending...",
+    sw: "Inatuma...",
+  },
+  rv_cancel: {
+    en: "Cancel",
+    sw: "Ghairi",
+  },
+  rv_thanks_title: {
+    en: "Thank you!",
+    sw: "Asante!",
+  },
+  rv_thanks_body: {
+    en: "Your review has been sent. It will appear on the site once it has been approved.",
+    sw: "Maoni yako yametumwa. Yataonekana kwenye tovuti baada ya kuidhinishwa.",
+  },
+  rv_close: {
+    en: "Close",
+    sw: "Funga",
+  },
+  rv_err_name: {
+    en: "Please enter your name.",
+    sw: "Tafadhali weka jina lako.",
+  },
+  rv_err_rating: {
+    en: "Please choose a star rating.",
+    sw: "Tafadhali chagua idadi ya nyota.",
+  },
+  rv_err_message: {
+    en: "Please write at least 10 characters.",
+    sw: "Tafadhali andika angalau herufi 10.",
+  },
+  rv_err_photo_type: {
+    en: "Please choose a JPG, PNG or WebP image.",
+    sw: "Tafadhali chagua picha ya JPG, PNG au WebP.",
+  },
+  rv_err_photo_big: {
+    en: "That photo is too large (max 15 MB).",
+    sw: "Picha hiyo ni kubwa mno (kiwango cha juu MB 15).",
+  },
+  rv_err_photo_upload: {
+    en: "We couldn't upload your photo. Try again, or remove it and send without a photo.",
+    sw: "Hatukuweza kupakia picha yako. Jaribu tena, au iondoe na utume bila picha.",
+  },
+  rv_err_wait: {
+    en: "You have sent a review very recently. Please try again a little later.",
+    sw: "Umetuma maoni hivi karibuni. Tafadhali jaribu tena baadaye kidogo.",
+  },
+  rv_err_generic: {
+    en: "Sorry, we couldn't send your review. Please try again.",
+    sw: "Samahani, hatukuweza kutuma maoni yako. Tafadhali jaribu tena.",
+  },
+  rv_empty: {
+    en: "No reviews yet. Be the first to write one!",
+    sw: "Hakuna maoni bado. Kuwa wa kwanza kuandika!",
+  },
 };

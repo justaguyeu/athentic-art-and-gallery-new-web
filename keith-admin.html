@@ -50,6 +50,7 @@
         <button class="ka-tab" role="tab" aria-selected="true" data-tab="projects" type="button">Projects</button>
         <button class="ka-tab" role="tab" aria-selected="false" data-tab="prices" type="button">Prices</button>
         <button class="ka-tab" role="tab" aria-selected="false" data-tab="team" type="button">Team</button>
+        <button class="ka-tab" role="tab" aria-selected="false" data-tab="reviews" type="button">Reviews<span id="rvPendingBadge"></span></button>
       </div>
 
       <!-- Projects -->
@@ -191,6 +192,56 @@
         </form>
 
         <div class="ka-list" id="memberList"></div>
+      </section>
+
+      <!-- Reviews -->
+      <section id="tab-reviews" role="tabpanel" hidden>
+        <div class="ka-bar">
+          <h2>Client reviews</h2>
+          <button class="btn accent-btn small" type="button" id="addReviewBtn">+ Add review</button>
+        </div>
+        <p class="ka-hint">Reviews written by visitors arrive as <b>Pending</b> and only show on the home page ("What Clients Say") after you press Approve. You can edit or delete any review.</p>
+        <div class="rv-filters" role="group" aria-label="Filter reviews">
+          <button class="ka-mini" type="button" data-rvfilter="all" aria-pressed="true">All</button>
+          <button class="ka-mini" type="button" data-rvfilter="pending" aria-pressed="false">Pending</button>
+          <button class="ka-mini" type="button" data-rvfilter="approved" aria-pressed="false">Published</button>
+        </div>
+
+        <form class="ka-form" id="reviewForm" hidden>
+          <h3 id="reviewFormTitle">New review</h3>
+          <div class="ka-grid2">
+            <div class="ka-field"><label for="rvfName">Name</label>
+              <input class="ka-input" id="rvfName" type="text" maxlength="80" required></div>
+            <div class="ka-field"><label for="rvfCompany">Company or role</label>
+              <input class="ka-input" id="rvfCompany" type="text" maxlength="100"></div>
+          </div>
+          <div class="ka-field"><span class="ka-label">Rating</span>
+            <div class="rv-stars" id="rvfStars" role="radiogroup" aria-label="Rating">
+              <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="1" aria-label="1 star">&#9733;</button>
+              <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="2" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="3" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="4" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="5" aria-label="5 stars">&#9733;</button>
+            </div></div>
+          <div class="ka-field"><label for="rvfMessage">Review</label>
+            <textarea class="ka-textarea" id="rvfMessage" maxlength="1000" style="min-height:130px"></textarea></div>
+          <div class="ka-field"><label for="rvfStatus">Status</label>
+            <select class="ka-input" id="rvfStatus">
+              <option value="approved">Published (visible on the site)</option>
+              <option value="pending">Pending (hidden)</option>
+            </select></div>
+          <div class="ka-field"><span class="ka-label">Photo</span>
+            <img class="ka-portrait-prev" id="rvfPhotoPrev" alt="" hidden style="width:96px;aspect-ratio:1;border-radius:50%">
+            <label class="ka-drop"><strong>Click to choose a photo</strong><span>JPG, PNG or WebP</span>
+              <input type="file" id="rvfFile" accept="image/jpeg,image/png,image/webp"></label>
+            <div><button class="ka-mini danger" type="button" id="rvfPhotoRemove" hidden>Remove photo</button></div></div>
+          <div class="ka-form-actions">
+            <button class="btn accent-btn small" type="submit" id="rvfSave">Save review</button>
+            <button class="btn ghost-btn small" type="button" id="rvfCancel">Cancel</button>
+          </div>
+        </form>
+
+        <div class="ka-list" id="reviewList"></div>
       </section>
     </div>
   </main>

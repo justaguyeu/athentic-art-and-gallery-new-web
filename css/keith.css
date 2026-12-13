@@ -235,3 +235,17 @@
 .ka-hint{ color:var(--ink-dim); font-size:.9rem; line-height:1.55; margin:-8px 0 22px; max-width:640px; }
 .ka-grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
 @media (max-width:620px){ .ka-grid2{ grid-template-columns:1fr; } }
+
+/* Reviews tab */
+.rv-filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.rv-filters .ka-mini[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#000}
+.rv-thumb{border-radius:50%;width:56px;flex:0 0 56px}
+.rv-msg{display:block;margin-top:4px}
+.ka-row-main b{white-space:normal}
+.rv-pill{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--line-strong);white-space:nowrap}
+.rv-pill.pending{color:#f0b35a;border-color:#f0b35a}
+.rv-pill.live{color:#6fcf97;border-color:#6fcf97}
+#rvPendingBadge{color:var(--accent)}
+.ka-form .rv-stars{display:flex;gap:4px}
+.ka-form .rv-star{background:none;border:0;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--line-strong);padding:2px 3px}
+.ka-form .rv-star.on{color:var(--accent)}

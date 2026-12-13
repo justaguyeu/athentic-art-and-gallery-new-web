@@ -169,3 +169,12 @@ Until the keys are filled in, the Team section shows the three built-in members 
  #   a t h e n t i c - a r t - a n d - g a l l e r y - n e w - w e b 
  
  
+## Client reviews ("What Clients Say")
+
+Visitors can press **Write a review** under the testimonials on the home page and send a name, company, star rating, message and an optional photo.
+
+- Submissions are saved as **pending** and are NOT shown publicly until Keith approves them.
+- Keith signs in at `/keith-admin.html` and opens the **Reviews** tab to approve, unpublish, edit, delete or add reviews (the tab shows a count of pending ones).
+- The 6 original testimonials are copied into the database the first time `supabase/schema.sql` is run.
+- If Supabase is unreachable, the home page keeps showing the original static testimonials.
+- One-time setup: re-run `supabase/schema.sql` in the Supabase SQL Editor (safe to run again). It creates the `testimonials` table, its security rules and the `testimonial-photos` storage bucket.

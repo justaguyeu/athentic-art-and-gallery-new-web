@@ -50,7 +50,7 @@
   }
   var sb = window.supabase.createClient(cfg.url, cfg.anonKey);
 
-  function pubUrl(path) { return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl; }
+  function pubUrl(path, bucket) { return sb.storage.from(bucket || BUCKET).getPublicUrl(path).data.publicUrl; }
 
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -66,12 +66,12 @@
   }
 
   // Shrinks big phone/camera photos before upload (max 2000px, WebP when the browser can).
-  async function compressImage(file) {
+  async function compressImage(file, maxSide) {
     try {
       var bmp;
       try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
       catch (e) { bmp = await createImageBitmap(file); }
-      var max = 2000;
+      var max = maxSide || 2000;
       var scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
       var w = Math.max(1, Math.round(bmp.width * scale));
       var h = Math.max(1, Math.round(bmp.height * scale));
@@ -91,20 +91,20 @@
     }
   }
 
-  async function uploadImage(file, folder) {
-    var blob = await compressImage(file);
+  async function uploadImage(file, folder, bucket, maxSide) {
+    var blob = await compressImage(file, maxSide);
     var ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : 'jpg';
     var path = folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-    var res = await sb.storage.from(BUCKET).upload(path, blob, {
+    var res = await sb.storage.from(bucket || BUCKET).upload(path, blob, {
       contentType: blob.type || 'image/jpeg', cacheControl: '31536000', upsert: false
     });
     if (res.error) throw res.error;
     return path;
   }
 
-  function removeFiles(paths) {
+  function removeFiles(paths, bucket) {
     if (!paths || !paths.length) return Promise.resolve();
-    return sb.storage.from(BUCKET).remove(paths).then(function () { }, function () { }); // best effort
+    return sb.storage.from(bucket || BUCKET).remove(paths).then(function () { }, function () { }); // best effort
   }
 
   function validateFiles(fileList) {
@@ -163,12 +163,12 @@
       document.querySelectorAll('.ka-tab').forEach(function (t) {
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       });
-      ['projects', 'prices', 'team'].forEach(function (p) { $('tab-' + p).hidden = (p !== name); });
+      ['projects', 'prices', 'team', 'reviews'].forEach(function (p) { $('tab-' + p).hidden = (p !== name); });
     });
   });
 
   // ---------- data loading ----------
-  var projects = [], prices = [], members = [];
+  var projects = [], prices = [], members = [], reviews = [];
 
   function loadProjects() {
     return sb.from('keith_projects').select('*')
@@ -186,7 +186,7 @@
       .then(function (r) { if (r.error) throw r.error; members = r.data || []; renderMemberList(); });
   }
   function loadAll() {
-    Promise.all([loadProjects(), loadPrices(), loadMembers()]).catch(function (e) {
+    Promise.all([loadProjects(), loadPrices(), loadMembers(), loadReviews()]).catch(function (e) {
       toast('Could not load data: ' + errMsg(e) + ' (did you run supabase/schema.sql?)', true);
     });
   }
@@ -650,4 +650,156 @@
       toast('Could not delete: ' + errMsg(err), true);
     }
   }
+
+  // ---------- reviews (home page "What Clients Say") ----------
+  var RV_BUCKET = 'testimonial-photos';
+  var rvFilter = 'all', editingReview = null, rvPendingPhoto = null, rvPendingPreview = null, rvRemovePhoto = false, rvRating = 5;
+
+  function loadReviews() {
+    return sb.from('testimonials').select('*').order('created_at', { ascending: false })
+      .then(function (r) { if (r.error) throw r.error; reviews = r.data || []; renderReviewList(); });
+  }
+  function rvPhotoSrc(r) {
+    if (r.photo_path) return pubUrl(r.photo_path, RV_BUCKET);
+    if (r.photo_url && /^(images\/|https:\/\/)/.test(r.photo_url)) return r.photo_url;
+    return '';
+  }
+  function stars(n) { var v = Math.max(0, Math.min(5, n | 0)); return '★'.repeat(v) + '☆'.repeat(5 - v); }
+  function renderReviewList() {
+    var box = $('reviewList');
+    box.textContent = '';
+    var pending = reviews.filter(function (r) { return r.status === 'pending'; }).length;
+    var badge = $('rvPendingBadge');
+    badge.textContent = pending ? ' (' + pending + ')' : '';
+    var list = reviews.filter(function (r) {
+      return rvFilter === 'all' || (rvFilter === 'pending' ? r.status === 'pending' : r.status === 'approved');
+    });
+    document.querySelectorAll('[data-rvfilter]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-rvfilter') === rvFilter ? 'true' : 'false');
+    });
+    if (!list.length) {
+      box.appendChild(el('div', { class: 'ka-empty', text: reviews.length ? 'No reviews in this view.' : 'No reviews yet. Run supabase/schema.sql, then reviews from visitors will show up here.' }));
+      return;
+    }
+    list.forEach(function (r) {
+      var src = rvPhotoSrc(r);
+      var msg = r.message.length > 140 ? r.message.slice(0, 140) + '…' : r.message;
+      var pend = r.status === 'pending';
+      box.appendChild(el('div', { class: 'ka-row' }, [
+        src ? el('img', { class: 'ka-row-thumb rv-thumb', src: src, alt: '', loading: 'lazy' }) : el('div', { class: 'ka-row-thumb rv-thumb' }),
+        el('div', { class: 'ka-row-main' }, [
+          el('b', { text: r.name + (r.company ? ' · ' + r.company : '') }),
+          el('span', { text: stars(r.rating) + '  ' + new Date(r.created_at).toLocaleDateString() }),
+          el('span', { class: 'rv-msg', text: msg })
+        ]),
+        el('span', { class: 'rv-pill ' + (pend ? 'pending' : 'live'), text: pend ? 'Pending' : 'Published' }),
+        el('div', { class: 'ka-row-actions' }, [
+          el('button', { class: 'ka-mini', type: 'button', text: pend ? 'Approve' : 'Unpublish', onclick: function () { setReviewStatus(r, pend ? 'approved' : 'pending'); } }),
+          el('button', { class: 'ka-mini', type: 'button', text: 'Edit', onclick: function () { openReviewForm(r); } }),
+          el('button', { class: 'ka-mini danger', type: 'button', text: 'Delete', onclick: function () { deleteReview(r); } })
+        ])
+      ]));
+    });
+  }
+  async function setReviewStatus(r, status) {
+    try {
+      var res = await sb.from('testimonials').update({ status: status }).eq('id', r.id).select();
+      if (res.error) throw res.error;
+      if (!res.data || !res.data.length) throw new Error('Nothing was changed. Please sign in again and retry.');
+      toast(status === 'approved' ? 'Review published.' : 'Review hidden from the site.');
+      await loadReviews();
+    } catch (e) { toast('Could not update: ' + errMsg(e), true); }
+  }
+  function setRvRating(v) {
+    rvRating = v;
+    document.querySelectorAll('#rvfStars .rv-star').forEach(function (b) {
+      var on = +b.getAttribute('data-v') <= v;
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', +b.getAttribute('data-v') === v ? 'true' : 'false');
+    });
+  }
+  function showRvPhoto(src) {
+    var img = $('rvfPhotoPrev');
+    if (src) { img.src = src; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    $('rvfPhotoRemove').hidden = !src;
+  }
+  function dropRvPending() {
+    if (rvPendingPreview) { URL.revokeObjectURL(rvPendingPreview); rvPendingPreview = null; }
+    rvPendingPhoto = null; rvRemovePhoto = false; $('rvfFile').value = '';
+  }
+  function openReviewForm(r) {
+    dropRvPending();
+    editingReview = r || null;
+    $('reviewFormTitle').textContent = r ? 'Edit review' : 'New review';
+    $('rvfName').value = r ? r.name : '';
+    $('rvfCompany').value = r ? (r.company || '') : '';
+    $('rvfMessage').value = r ? r.message : '';
+    $('rvfStatus').value = r ? r.status : 'approved';
+    setRvRating(r ? r.rating : 5);
+    showRvPhoto(r ? rvPhotoSrc(r) : '');
+    $('reviewForm').hidden = false;
+    $('reviewForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('rvfName').focus();
+  }
+  function closeReviewForm() { dropRvPending(); editingReview = null; $('reviewForm').hidden = true; }
+  async function deleteReview(r) {
+    if (!window.confirm('Delete the review from ' + r.name + '? This cannot be undone.')) return;
+    try {
+      var res = await sb.from('testimonials').delete().eq('id', r.id).select();
+      if (res.error) throw res.error;
+      if (!res.data || !res.data.length) throw new Error('Nothing was deleted. Please sign in again and retry.');
+      if (r.photo_path) await removeFiles([r.photo_path], RV_BUCKET);
+      toast('Review deleted.');
+      await loadReviews();
+    } catch (e) { toast('Could not delete: ' + errMsg(e), true); }
+  }
+
+  $('addReviewBtn').addEventListener('click', function () { openReviewForm(null); });
+  $('rvfCancel').addEventListener('click', closeReviewForm);
+  $('rvfStars').addEventListener('click', function (e) {
+    var b = e.target.closest('.rv-star'); if (b) setRvRating(+b.getAttribute('data-v'));
+  });
+  document.querySelectorAll('[data-rvfilter]').forEach(function (b) {
+    b.addEventListener('click', function () { rvFilter = b.getAttribute('data-rvfilter'); renderReviewList(); });
+  });
+  $('rvfFile').addEventListener('change', function () {
+    var ok = validateFiles(this.files);
+    if (!ok.length) { this.value = ''; return; }
+    if (rvPendingPreview) URL.revokeObjectURL(rvPendingPreview);
+    rvPendingPhoto = ok[0]; rvRemovePhoto = false;
+    rvPendingPreview = URL.createObjectURL(ok[0]);
+    showRvPhoto(rvPendingPreview);
+  });
+  $('rvfPhotoRemove').addEventListener('click', function () {
+    if (rvPendingPreview) { URL.revokeObjectURL(rvPendingPreview); rvPendingPreview = null; }
+    rvPendingPhoto = null; rvRemovePhoto = true; $('rvfFile').value = ''; showRvPhoto('');
+  });
+  $('reviewForm').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var name = $('rvfName').value.trim(), company = $('rvfCompany').value.trim(), message = $('rvfMessage').value.trim();
+    if (!name) return toast('Please enter a name.', true);
+    if (message.length < 10) return toast('The review needs at least 10 characters.', true);
+    if (message.length > 1000) return toast('The review is too long (max 1000 characters).', true);
+    var btn = $('rvfSave'); btn.disabled = true; btn.textContent = 'Saving...';
+    var newPath = null;
+    try {
+      var row = { name: name, company: company, rating: rvRating, message: message, status: $('rvfStatus').value };
+      var oldPath = editingReview ? editingReview.photo_path : null;
+      if (rvPendingPhoto) {
+        newPath = await uploadImage(rvPendingPhoto, 'photos', RV_BUCKET, 480);
+        row.photo_path = newPath; row.photo_url = null;
+      } else if (rvRemovePhoto) { row.photo_path = null; row.photo_url = null; }
+      var res = editingReview
+        ? await sb.from('testimonials').update(row).eq('id', editingReview.id).select()
+        : await sb.from('testimonials').insert(row).select();
+      if (res.error) throw res.error;
+      if (!res.data || !res.data.length) throw new Error('Nothing was saved. Please sign in again and retry.');
+      if (oldPath && (rvPendingPhoto || rvRemovePhoto)) await removeFiles([oldPath], RV_BUCKET);
+      toast('Review saved.');
+      closeReviewForm();
+      await loadReviews();
+    } catch (e) {
+      if (newPath) await removeFiles([newPath], RV_BUCKET);
+      toast('Could not save: ' + errMsg(e), true);
+    } finally { btn.disabled = false; btn.textContent = 'Save review'; }
+  });
 })();

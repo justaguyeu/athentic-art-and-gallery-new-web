@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/testimonials.css">
+  <link rel="stylesheet" href="css/reviews.css">
   <link rel="stylesheet" href="css/halisi.css">
   <link rel="stylesheet" href="css/team.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -202,7 +203,7 @@
         <p><span data-i18n="testi_sub_default">Real feedback from the businesses and collectors we print, design, and
             build for.</span></p>
       </div>
-      <div class="testi-grid reveal-stagger">
+      <div class="testi-grid reveal-stagger" id="testiGrid">
         <div class="testi-card">
           <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="testi-quote"><span data-i18n="testi-0-quote">Ordered 300 branded handle bags and they matched our
@@ -260,11 +261,85 @@
           </div>
         </div>
       </div>
+      <div class="rv-actions reveal">
+        <button type="button" class="btn ghost-btn" id="reviewOpen" hidden>
+          <span data-i18n="rv_write">Write a review</span>
+        </button>
+      </div>
     </div>
   </section>
 
 
  
+  <!-- ========= WRITE A REVIEW ========= -->
+  <dialog class="rv-dialog" id="reviewDialog" aria-labelledby="rvTitle">
+    <form class="rv-form" id="reviewForm" novalidate>
+      <button type="button" class="rv-close" id="reviewClose" aria-label="Close">&times;</button>
+
+      <div id="rvFormView">
+        <h3 id="rvTitle"><span data-i18n="rv_form_title">Share your experience</span></h3>
+        <p class="rv-sub"><span data-i18n="rv_form_sub">Tell us how it went. Your review will appear on the site once it
+            has been approved.</span></p>
+
+        <div class="rv-field">
+          <label for="rvName"><span data-i18n="rv_name">Your name</span></label>
+          <input id="rvName" type="text" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="rv-field">
+          <label for="rvCompany"><span data-i18n="rv_company">Company or role</span> <em><span
+                data-i18n="rv_optional">(optional)</span></em></label>
+          <input id="rvCompany" type="text" maxlength="100" autocomplete="organization">
+        </div>
+        <div class="rv-field">
+          <span class="rv-label" id="rvRatingLabel"><span data-i18n="rv_rating">Your rating</span></span>
+          <div class="rv-stars" id="rvStars" role="radiogroup" aria-labelledby="rvRatingLabel">
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="1" aria-label="1 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="2" aria-label="2 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="3" aria-label="3 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="4" aria-label="4 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="5" aria-label="5 / 5">&#9733;</button>
+          </div>
+        </div>
+        <div class="rv-field">
+          <label for="rvMessage"><span data-i18n="rv_message">Your review</span></label>
+          <textarea id="rvMessage" rows="5" maxlength="500" data-i18n-ph="rv_message_ph"
+            placeholder="What did we make for you, and how was it?" required></textarea>
+          <small id="rvCount">0 / 500</small>
+        </div>
+        <div class="rv-field">
+          <span class="rv-label"><span data-i18n="rv_photo">Your photo (optional)</span></span>
+          <div class="rv-photo-row">
+            <img id="rvPhotoPrev" alt="" hidden>
+            <label class="btn ghost-btn rv-file"><span data-i18n="rv_photo_btn">Choose photo</span>
+              <input type="file" id="rvPhoto" accept="image/jpeg,image/png,image/webp"></label>
+            <button type="button" class="rv-link" id="rvPhotoClear" hidden><span
+                data-i18n="rv_photo_remove">Remove</span></button>
+          </div>
+        </div>
+
+        <!-- spam trap: real visitors never see or fill this -->
+        <div class="rv-hp" aria-hidden="true">
+          <label>Website <input type="text" id="rvWebsite" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <p class="rv-error" id="rvError" role="alert" hidden></p>
+        <div class="rv-buttons">
+          <button type="submit" class="btn accent-btn" id="rvSubmit"><span data-i18n="rv_submit">Send review</span></button>
+          <button type="button" class="btn ghost-btn" id="rvCancel"><span data-i18n="rv_cancel">Cancel</span></button>
+        </div>
+      </div>
+
+      <div id="rvThanks" class="rv-thanks" hidden>
+        <h3><span data-i18n="rv_thanks_title">Thank you!</span></h3>
+        <p class="rv-sub"><span data-i18n="rv_thanks_body">Your review has been sent. It will appear on the site once it
+            has been approved.</span></p>
+        <div class="rv-buttons">
+          <button type="button" class="btn accent-btn" id="rvDone"><span data-i18n="rv_close">Close</span></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <footer>
     <div class="wrap">
       <div class="footer-top reveal">
@@ -296,6 +371,7 @@
   <script src="js/i18n.js"></script>
   <script src="js/supabase-config.js"></script>
   <script src="js/team.js"></script>
+  <script src="js/reviews.js"></script>
 
   <a href="https://wa.me/255756414824?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote" class="wa-float"
     target="_blank" rel="noopener" aria-label="WhatsApp">
