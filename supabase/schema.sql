@@ -132,7 +132,7 @@ create policy "keith images admin delete" on storage.objects
 
 -- =====================================================================
 -- CLIENT REVIEWS  (home page "What Clients Say")
--- Anyone can SUBMIT a review and it is shown straight away. Keith can hide ("Unpublish"), edit or delete any review in the admin.
+-- Anyone can SUBMIT a review, but it stays "pending" and invisible until Keith approves it in the admin.
 -- =====================================================================
 
 create table if not exists public.testimonials (
@@ -143,11 +143,10 @@ create table if not exists public.testimonials (
   message     text not null check (char_length(btrim(message)) between 10 and 1000),
   photo_path  text check (photo_path is null or photo_path ~ '^photos/[A-Za-z0-9._-]{1,120}$'),  -- file in the testimonial-photos bucket
   photo_url   text check (photo_url is null or photo_url ~ '^(images/|https://)'),               -- only used by the reviews that shipped with the site
-  status      text not null default 'approved' check (status in ('pending', 'approved')),
+  status      text not null default 'pending' check (status in ('pending', 'approved')),
   created_at  timestamptz not null default now()
 );
-alter table public.testimonials alter column status set default 'approved';
-update public.testimonials set status = 'approved' where status = 'pending';
+alter table public.testimonials alter column status set default 'pending';
 
 create index if not exists testimonials_status_created_idx on public.testimonials (status, created_at desc);
 
@@ -172,9 +171,9 @@ drop policy if exists "admin manage reviews"         on public.testimonials;
 -- Visitors only ever SEE approved reviews...
 create policy "public read approved reviews" on public.testimonials
   for select to anon, authenticated using (status = 'approved');
--- ...and can only ADD a published one (they can't set a photo link, or change/delete anything).
+-- ...and can only ADD a pending one (they can't approve their own, set a photo link, or change/delete anything).
 create policy "public submit review" on public.testimonials
-  for insert to anon with check (status = 'approved' and photo_url is null);
+  for insert to anon with check (status = 'pending' and photo_url is null);
 -- Keith (the signed-in admin) can see, edit, approve and delete everything.
 create policy "admin manage reviews" on public.testimonials
   for all to authenticated using (true) with check (true);

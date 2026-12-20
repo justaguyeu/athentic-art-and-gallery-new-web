@@ -909,8 +909,8 @@ window.I18N = {
     sw: "Shiriki uzoefu wako",
   },
   rv_form_sub: {
-    en: "Tell us how it went. Your review will appear in the testimonials on our website.",
-    sw: "Tuambie ilivyokuwa. Maoni yako yataonekana kwenye maoni ya wateja kwenye tovuti yetu.",
+    en: "Tell us how it went. Your review will appear on the website once it has been approved.",
+    sw: "Tuambie ilivyokuwa. Maoni yako yataonekana kwenye tovuti baada ya kuidhinishwa.",
   },
   rv_name: {
     en: "Your name",
@@ -965,8 +965,8 @@ window.I18N = {
     sw: "Asante!",
   },
   rv_thanks_body: {
-    en: "Your review has been published. Thank you for sharing your experience!",
-    sw: "Maoni yako yamechapishwa. Asante kwa kushiriki uzoefu wako!",
+    en: "Thank you! Your review has been sent and will appear on the website once it has been approved.",
+    sw: "Asante! Maoni yako yametumwa na yataonekana kwenye tovuti baada ya kuidhinishwa.",
   },
   rv_close: {
     en: "Close",
