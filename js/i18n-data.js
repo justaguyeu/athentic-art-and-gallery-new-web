@@ -909,8 +909,8 @@ window.I18N = {
     sw: "Shiriki uzoefu wako",
   },
   rv_form_sub: {
-    en: "Tell us how it went. Your review will appear in the testimonials on this page.",
-    sw: "Tuambie ilivyokuwa. Maoni yako yataonekana kwenye maoni ya wateja kwenye ukurasa huu.",
+    en: "Tell us how it went. Your review will appear in the testimonials on our website.",
+    sw: "Tuambie ilivyokuwa. Maoni yako yataonekana kwenye maoni ya wateja kwenye tovuti yetu.",
   },
   rv_name: {
     en: "Your name",
@@ -1007,5 +1007,21 @@ window.I18N = {
   rv_empty: {
     en: "No reviews yet. Be the first to write one!",
     sw: "Hakuna maoni bado. Kuwa wa kwanza kuandika!",
+  },
+  rv_see_site: {
+    en: "See it on our website",
+    sw: "Ione kwenye tovuti yetu",
+  },
+  rv_page_eyebrow: {
+    en: "Your feedback",
+    sw: "Maoni yako",
+  },
+  rv_offline: {
+    en: "Reviews are not available right now. Please try again later.",
+    sw: "Maoni hayapatikani kwa sasa. Tafadhali jaribu tena baadaye.",
+  },
+  rv_copy_link: {
+    en: "Copy review link",
+    sw: "Nakili kiungo cha maoni",
   },
 };

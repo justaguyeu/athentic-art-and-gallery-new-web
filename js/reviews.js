@@ -9,7 +9,8 @@
   var grid = document.getElementById('testiGrid');
   var openBtn = document.getElementById('reviewOpen');
   var dlg = document.getElementById('reviewDialog');
-  if (!grid) return;
+  var standalone = document.getElementById('reviewPage');
+  if (!grid && !standalone) return;
 
   function t(key, fb) {
     var lang = (document.documentElement.lang || 'en').slice(0, 2);
@@ -70,7 +71,7 @@
     grid.appendChild(buildRow(b, true));
   }
   // the original static cards become the two-row carousel straight away
-  mount([].slice.call(grid.querySelectorAll('.testi-card')));
+  if (grid) mount([].slice.call(grid.querySelectorAll('.testi-card')));
 
   /* ---------- display ---------- */
   function photoSrc(r) {
@@ -111,7 +112,7 @@
   }
   var lastSig = '';
   function load() {
-    if (!configured) return Promise.resolve();
+    if (!configured || !grid) return Promise.resolve();
     return fetch(URL_ + '/rest/v1/testimonials?select=id,name,company,rating,message,photo_path,photo_url' +
       '&status=eq.approved&order=created_at.desc&limit=60', { headers: headers({}), cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -132,8 +133,13 @@
   if (typeof window.aagLive === 'function') window.aagLive(load);
 
   /* ---------- form ---------- */
-  if (!configured || !dlg || !openBtn || typeof dlg.showModal !== 'function') { load(); return; }
-  openBtn.hidden = false;
+  if (standalone && !configured) {
+    var fv = document.getElementById('rvFormView'); if (fv) fv.hidden = true;
+    document.getElementById('rvOffline').hidden = false;
+    return;
+  }
+  if (!configured || (!standalone && (!dlg || !openBtn || typeof dlg.showModal !== 'function'))) { load(); return; }
+  if (openBtn) openBtn.hidden = false;
 
   var form = document.getElementById('reviewForm');
   var $ = function (id) { return document.getElementById(id); };
@@ -224,11 +230,14 @@
   }
   function openDlg() { reset(); openedAt = Date.now(); dlg.showModal(); nameI.focus(); }
   function closeDlg() { dlg.close(); }
-  openBtn.addEventListener('click', openDlg);
-  $('reviewClose').addEventListener('click', closeDlg);
-  $('rvCancel').addEventListener('click', closeDlg);
-  $('rvDone').addEventListener('click', closeDlg);
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
+  if (standalone) { openedAt = Date.now(); }
+  else {
+    openBtn.addEventListener('click', openDlg);
+    $('reviewClose').addEventListener('click', closeDlg);
+    $('rvCancel').addEventListener('click', closeDlg);
+    $('rvDone').addEventListener('click', closeDlg);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
+  }
   setRating(0);
 
   form.addEventListener('submit', function (e) {

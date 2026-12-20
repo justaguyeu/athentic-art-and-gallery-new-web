@@ -758,6 +758,15 @@
     if (!document.hidden && !$('appView').hidden) loadReviews().catch(function () { });
   }, 8000);
 
+  var reviewUrl = new URL('review.html', window.location.href).href;
+  $('rvLink').value = reviewUrl;
+  $('rvOpen').href = reviewUrl;
+  $('rvLink').addEventListener('focus', function () { this.select(); });
+  $('rvCopy').addEventListener('click', function () {
+    var done = function () { toast('Link copied. Send it to your clients.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(reviewUrl).then(done, function () { $('rvLink').select(); toast('Press Ctrl+C to copy the link.'); });
+    else { $('rvLink').select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Press Ctrl+C to copy the link.'); } }
+  });
   $('addReviewBtn').addEventListener('click', function () { openReviewForm(null); });
   $('rvfCancel').addEventListener('click', closeReviewForm);
   $('rvfStars').addEventListener('click', function (e) {

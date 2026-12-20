@@ -249,3 +249,4 @@
 .ka-form .rv-stars{display:flex;gap:4px}
 .ka-form .rv-star{background:none;border:0;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--line-strong);padding:2px 3px}
 .ka-form .rv-star.on{color:var(--accent)}
+.rv-share-row{display:flex;gap:8px;flex-wrap:wrap}.rv-share-row .ka-input{flex:1;min-width:200px}

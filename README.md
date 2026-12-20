@@ -178,3 +178,5 @@ Visitors can press **Write a review** under the testimonials on the home page an
 - The 6 original testimonials are copied into the database the first time `supabase/schema.sql` is run.
 - If Supabase is unreachable, the home page keeps showing the original static testimonials.
 - One-time setup: re-run `supabase/schema.sql` in the Supabase SQL Editor (safe to run again). It creates the `testimonials` table, its security rules and the `testimonial-photos` storage bucket.
+
+**Shareable review link:** send clients `https://YOUR-DOMAIN/review.html`. It opens a page with only the review form (also copyable from the admin's Reviews tab). Reviews sent there appear in the home page carousel straight away.

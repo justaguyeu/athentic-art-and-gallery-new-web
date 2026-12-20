@@ -201,6 +201,15 @@
           <button class="btn accent-btn small" type="button" id="addReviewBtn">+ Add review</button>
         </div>
         <p class="ka-hint">Reviews written by visitors appear on the home page ("What Clients Say") straight away. Here you can <b>Unpublish</b> (hide), edit or delete any of them.</p>
+        <div class="ka-field rv-share">
+          <label for="rvLink">Link to send to clients</label>
+          <div class="rv-share-row">
+            <input class="ka-input" id="rvLink" type="text" readonly>
+            <button class="btn accent-btn small" type="button" id="rvCopy">Copy link</button>
+            <a class="btn ghost-btn small" id="rvOpen" href="review.html" target="_blank" rel="noopener">Open</a>
+          </div>
+          <small>Anyone with this link can write a review. It goes live on the home page straight away.</small>
+        </div>
         <div class="rv-filters" role="group" aria-label="Filter reviews">
           <button class="ka-mini" type="button" data-rvfilter="all" aria-pressed="true">All</button>
           <button class="ka-mini" type="button" data-rvfilter="pending" aria-pressed="false">Pending</button>

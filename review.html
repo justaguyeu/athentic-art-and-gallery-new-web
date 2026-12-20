@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K4FHP67R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write a Review | Authentic Art &amp; Gallery</title>
+  <meta name="description" content="Share your experience with Authentic Art &amp; Gallery.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/reviews.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>try { if (localStorage.getItem('aag-theme') !== 'dark') { document.documentElement.classList.add('light-mode'); } } catch (e) { }</script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <img src="images/logoa.png" alt="">
+    </a>
+    <nav class="nav-links">
+      <a href="services.html"><span data-i18n="nav_services">Services</span></a>
+      <a href="portfolio.html"><span data-i18n="nav_portfolio">Portfolio</span></a>
+      <a href="shop.html"><span data-i18n="nav_shop">Shop</span></a>
+      <a href="about.html"><span data-i18n="nav_about">About</span></a>
+      <a href="team.html"><span data-i18n="nav_team">Our Team</span></a>
+      <a href="history.html"><span data-i18n="nav_history">History</span></a>
+    </nav>
+    <div class="switches">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="sw">SW</button>
+      </div>
+      <div class="theme-switch">
+        <button class="theme-btn active" data-theme="dark">Dark</button>
+        <button class="theme-btn" data-theme="light">Light</button>
+      </div>
+    </div>
+    <div class="nav-social">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" />
+      </svg>
+      <a href="https://www.instagram.com/authenticartandgallery/" target="_blank" rel="noopener"><span
+          class="ig-text">@authenticartandgallery</span></a>
+    </div>
+    <button class="nav-burger" id="burgerBtn" aria-label="Open menu"><span></span></button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="close-row"><button id="closeDrawer">&times;</button></div>
+    <nav>
+      <a href="services.html"><span data-i18n="nav_services">Services</span></a>
+      <a href="portfolio.html"><span data-i18n="nav_portfolio">Portfolio</span></a>
+      <a href="shop.html"><span data-i18n="nav_shop">Shop</span></a>
+      <a href="about.html"><span data-i18n="nav_about">About</span></a>
+      <a href="team.html"><span data-i18n="nav_team">Our Team</span></a>
+      <a href="history.html"><span data-i18n="nav_history">History</span></a>
+    </nav>
+    <div class="switches">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="sw">SW</button>
+      </div>
+      <div class="theme-switch">
+        <button class="theme-btn active" data-theme="dark">Dark</button>
+        <button class="theme-btn" data-theme="light">Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="rv-page" id="reviewPage">
+      <div class="wrap rv-page-wrap">
+        <div class="eyebrow"><span data-i18n="rv_page_eyebrow">Your feedback</span></div>
+        <form class="rv-form" id="reviewForm" novalidate>
+
+      <div id="rvFormView">
+        <h1 id="rvTitle"><span data-i18n="rv_form_title">Share your experience</span></h1>
+        <p class="rv-sub"><span data-i18n="rv_form_sub">Tell us how it went. Your review will appear in the testimonials on our website.</span></p>
+
+        <div class="rv-field">
+          <label for="rvName"><span data-i18n="rv_name">Your name</span></label>
+          <input id="rvName" type="text" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="rv-field">
+          <label for="rvCompany"><span data-i18n="rv_company">Company or role</span> <em><span
+                data-i18n="rv_optional">(optional)</span></em></label>
+          <input id="rvCompany" type="text" maxlength="100" autocomplete="organization">
+        </div>
+        <div class="rv-field">
+          <span class="rv-label" id="rvRatingLabel"><span data-i18n="rv_rating">Your rating</span></span>
+          <div class="rv-stars" id="rvStars" role="radiogroup" aria-labelledby="rvRatingLabel">
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="1" aria-label="1 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="2" aria-label="2 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="3" aria-label="3 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="4" aria-label="4 / 5">&#9733;</button>
+            <button type="button" class="rv-star" role="radio" aria-checked="false" data-v="5" aria-label="5 / 5">&#9733;</button>
+          </div>
+        </div>
+        <div class="rv-field">
+          <label for="rvMessage"><span data-i18n="rv_message">Your review</span></label>
+          <textarea id="rvMessage" rows="5" maxlength="500" data-i18n-ph="rv_message_ph"
+            placeholder="What did we make for you, and how was it?" required></textarea>
+          <small id="rvCount">0 / 500</small>
+        </div>
+        <div class="rv-field">
+          <span class="rv-label"><span data-i18n="rv_photo">Your photo (optional)</span></span>
+          <div class="rv-photo-row">
+            <img id="rvPhotoPrev" alt="" hidden>
+            <label class="btn ghost-btn rv-file"><span data-i18n="rv_photo_btn">Choose photo</span>
+              <input type="file" id="rvPhoto" accept="image/jpeg,image/png,image/webp"></label>
+            <button type="button" class="rv-link" id="rvPhotoClear" hidden><span
+                data-i18n="rv_photo_remove">Remove</span></button>
+          </div>
+        </div>
+
+        <!-- spam trap: real visitors never see or fill this -->
+        <div class="rv-hp" aria-hidden="true">
+          <label>Website <input type="text" id="rvWebsite" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <p class="rv-error" id="rvError" role="alert" hidden></p>
+        <div class="rv-buttons">
+          <button type="submit" class="btn accent-btn" id="rvSubmit"><span data-i18n="rv_submit">Send review</span></button>
+        </div>
+      </div>
+
+      <div id="rvThanks" class="rv-thanks" hidden>
+        <h3><span data-i18n="rv_thanks_title">Thank you!</span></h3>
+        <p class="rv-sub"><span data-i18n="rv_thanks_body">Your review has been published. Thank you for sharing your experience!</span></p>
+        <div class="rv-buttons">
+          <a class="btn accent-btn" href="index.html#testimonials"><span data-i18n="rv_see_site">See it on our website</span></a>
+        </div>
+      </div>
+    </form>
+        <p class="rv-offline" id="rvOffline" hidden><span data-i18n="rv_offline">Reviews are not available right now. Please try again later.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span>&copy; 2026, Authentic Art &amp; Gallery</span>
+        <div class="footer-links">
+          <span><span data-i18n="footer_address">Arusha, Tanzania</span></span>
+        </div>
+        <span><span data-i18n="footer_credits">Site Credits with <span class="script"> JUSTAGUY</span></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+
+</html>
